@@ -10,7 +10,9 @@ En esta etapa se comparan únicamente dos variables: resolución y espacio de co
 
 **Criterio de salida:** seleccionar una combinación `(resolución, espacio de color)` por mayor Dice macro; si la diferencia entre opciones es menor que `0.02`, preferir la de menor costo. Esa combinación se fija como entrada para la Fase 2. El conjunto `test` no se usa para esta decisión.
 
-**Estado actual:** la Fase 1 es el alcance vigente del Spike, pero todavía no se puede declarar una configuración ganadora: las máscaras de referencia siguen pendientes y el split por imagen es provisional. Hasta resolverlo, reportar las corridas como exploratorias, con tiempos, memoria y ejemplos visuales; no atribuirles un Dice ni una conclusión generalizable. La preparación pendiente está documentada en `metadata/fase0_estado.md`.
+**Estado actual:** las 73 configuraciones del Spike (21 de Fase 1 en `resultados/entrega1/spike_fase1_resolucion_color.csv`, 14 de Fase 2 en `comparacion_contraste_fase2.csv`, `comparacion_filtros_fase2.csv` y `comparacion_segmentacion_bordes_fase2.csv`, y 36 de Fase 3 en `spike_fase3_morfologia_36.csv`) han sido ejecutadas sobre las 10 máscaras de validación y confirmadas en `test` (`dice_iou_validacion_test.csv`).
+- **Configuración ganadora:** `224×224 px` + espacio `HSV` + `CLAHE (2.0, 8×8)` en `V` + `Gaussiano 3×3 (sigma=0.8)` + `Otsu diferencia perimetral + Canny (70, 180)` + `Morfología Elipse 9×9 (apertura)` + `Contorno central`.
+- **Resultados:** el **Dice macro en validación sube de `0.4279` (baseline) a `0.5677` (`IoU = 0.4158`)**, y en la **evaluación final única en `test` (10 clases) alcanza `Dice macro = 0.7354` (`IoU = 0.6193`)**.
 
 ## Fase 0 — preparación y baseline
 
