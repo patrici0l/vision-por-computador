@@ -1,0 +1,297 @@
+<meta charset="utf-8"><style>body{max-width:960px;margin:3rem auto;font:17px/1.5 system-ui}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:1rem}section{break-after:page}table{border-collapse:collapse}td,th{padding:.3rem}</style><h1>Fase 0 — preparación y baseline</h1><p></p><p>Este cuaderno genera un split reproducible **provisional**, ejecuta el pipeline base sobre las 121 imágenes y guarda las evidencias en `metadata/` y `resultados/`. El baseline también genera máscaras predictivas de Otsu para inspección; no son referencias de evaluación.</p><p></p><p>**Alcance actual:** el split es por imagen porque los registros no tienen identificadores de sesión. Las máscaras de validación y prueba (una imagen por clase en cada partición) requieren delineación y revisión humana. Por eso el cuaderno no reporta Dice.</p><p></p><p>El objetivo inicial para la anotación es segmentar el envase completo de una foto de producto individual frente a su fondo. Las escenas de estantes requieren otra tanda de máscaras.</p><h2>1. Generar inventario, split provisional, baseline y manifiesto de anotación</h2><p>El script se puede ejecutar desde la raíz del repositorio o desde la carpeta del proyecto.</p><pre>from pathlib import Path
+import runpy
+
+candidatos = [
+    Path.cwd() / &quot;scripts&quot; / &quot;fase0_preparacion.py&quot;,
+    Path.cwd() / &quot;Proyecto Integrador P1&quot; / &quot;scripts&quot; / &quot;fase0_preparacion.py&quot;,
+]
+script = next((p for p in candidatos if p.is_file()), None)
+if script is None:
+    raise FileNotFoundError(&quot;No se encontró scripts/fase0_preparacion.py&quot;)
+runpy.run_path(str(script), run_name=&quot;__main__&quot;)</pre><pre>Inventario: 121 imágenes OK
+Split provisional: {&#x27;train&#x27;: 85, &#x27;val&#x27;: 18, &#x27;test&#x27;: 18}
+Baseline CSV: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1\resultados\fase0_baseline_preprocesamiento.csv
+Latencia mediana local: 10.573 ms/imagen
+Figura: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1\resultados\figuras\fase0_baseline_preprocesamiento.png
+Manifiesto de máscaras pendientes: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1\metadata\anotaciones_fase0.csv
+Estado Fase 0: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1\metadata\fase0_estado.md
+</pre><pre>{&#x27;__name__&#x27;: &#x27;__main__&#x27;,
+ &#x27;__doc__&#x27;: &#x27;Generate the reproducible, explicitly provisional Phase 0 artifacts.\n\nRun from any directory with:\n    python &quot;Proyecto Integrador P1/scripts/fase0_preparacion.py&quot;\n\nThe split is image-stratified because capture-session IDs are missing. It must\nnot be presented as leakage-free until session metadata is recovered.\n&#x27;,
+ &#x27;__package__&#x27;: &#x27;&#x27;,
+ &#x27;__loader__&#x27;: None,
+ &#x27;__spec__&#x27;: None,
+ &#x27;__file__&#x27;: &#x27;c:\\C_PROJECTS\\VISION POR COMPUTADOR\\Proyecto Integrador P1\\scripts\\fase0_preparacion.py&#x27;,
+ &#x27;__cached__&#x27;: None,
+ &#x27;__builtins__&#x27;: {&#x27;__name__&#x27;: &#x27;builtins&#x27;,
+  &#x27;__doc__&#x27;: &quot;Built-in functions, types, exceptions, and other objects.\n\nThis module provides direct access to all &#x27;built-in&#x27;\nidentifiers of Python; for example, builtins.len is\nthe full name for the built-in function len().\n\nThis module is not normally accessed explicitly by most\napplications, but can be useful in modules that provide\nobjects with the same name as a built-in value, but in\nwhich the built-in of that name is also needed.&quot;,
+  &#x27;__package__&#x27;: &#x27;&#x27;,
+  &#x27;__loader__&#x27;: _frozen_importlib.BuiltinImporter,
+  &#x27;__spec__&#x27;: ModuleSpec(name=&#x27;builtins&#x27;, loader=&lt;class &#x27;_frozen_importlib.BuiltinImporter&#x27;&gt;, origin=&#x27;built-in&#x27;),
+  &#x27;__build_class__&#x27;: &lt;function __build_class__&gt;,
+  &#x27;__import__&#x27;: &lt;function __import__(name, globals=None, locals=None, fromlist=(), level=0)&gt;,
+  &#x27;abs&#x27;: &lt;function abs(x, /)&gt;,
+  &#x27;all&#x27;: &lt;function all(iterable, /)&gt;,
+  &#x27;any&#x27;: &lt;function any(iterable, /)&gt;,
+  &#x27;ascii&#x27;: &lt;function ascii(obj, /)&gt;,
+  &#x27;bin&#x27;: &lt;function bin(number, /)&gt;,
+  &#x27;breakpoint&#x27;: &lt;function breakpoint(*args, **kws)&gt;,
+  &#x27;callable&#x27;: &lt;function callable(obj, /)&gt;,
+  &#x27;chr&#x27;: &lt;function chr(i, /)&gt;,
+  &#x27;compile&#x27;: &lt;function compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, *, _feature_version=-1)&gt;,
+  &#x27;delattr&#x27;: &lt;function delattr(obj, name, /)&gt;,
+  &#x27;dir&#x27;: &lt;function dir&gt;,
+  &#x27;divmod&#x27;: &lt;function divmod(x, y, /)&gt;,
+  &#x27;eval&#x27;: &lt;function eval(source, /, globals=None, locals=None)&gt;,
+  &#x27;exec&#x27;: &lt;function exec(source, /, globals=None, locals=None, *, closure=None)&gt;,
+  &#x27;format&#x27;: &lt;function format(value, format_spec=&#x27;&#x27;, /)&gt;,
+  &#x27;getattr&#x27;: &lt;function getattr&gt;,
+  &#x27;globals&#x27;: &lt;function globals()&gt;,
+  &#x27;hasattr&#x27;: &lt;function hasattr(obj, name, /)&gt;,
+  &#x27;hash&#x27;: &lt;function hash(obj, /)&gt;,
+  &#x27;hex&#x27;: &lt;function hex(number, /)&gt;,
+  &#x27;id&#x27;: &lt;function id(obj, /)&gt;,
+  &#x27;input&#x27;: &lt;bound method Kernel.raw_input of &lt;ipykernel.ipkernel.IPythonKernel object at 0x0000029765B17CB0&gt;&gt;,
+  &#x27;isinstance&#x27;: &lt;function isinstance(obj, class_or_tuple, /)&gt;,
+  &#x27;issubclass&#x27;: &lt;function issubclass(cls, class_or_tuple, /)&gt;,
+  &#x27;iter&#x27;: &lt;function iter&gt;,
+  &#x27;aiter&#x27;: &lt;function aiter(async_iterable, /)&gt;,
+  &#x27;len&#x27;: &lt;function len(obj, /)&gt;,
+  &#x27;locals&#x27;: &lt;function locals()&gt;,
+  &#x27;max&#x27;: &lt;function max&gt;,
+  &#x27;min&#x27;: &lt;function min&gt;,
+  &#x27;next&#x27;: &lt;function next&gt;,
+  &#x27;anext&#x27;: &lt;function anext&gt;,
+  &#x27;oct&#x27;: &lt;function oct(number, /)&gt;,
+  &#x27;ord&#x27;: &lt;function ord(character, /)&gt;,
+  &#x27;pow&#x27;: &lt;function pow(base, exp, mod=None)&gt;,
+  &#x27;print&#x27;: &lt;function print(*args, sep=&#x27; &#x27;, end=&#x27;\n&#x27;, file=None, flush=False)&gt;,
+  &#x27;repr&#x27;: &lt;function repr(obj, /)&gt;,
+  &#x27;round&#x27;: &lt;function round(number, ndigits=None)&gt;,
+  &#x27;setattr&#x27;: &lt;function setattr(obj, name, value, /)&gt;,
+  &#x27;sorted&#x27;: &lt;function sorted(iterable, /, *, key=None, reverse=False)&gt;,
+  &#x27;sum&#x27;: &lt;function sum(iterable, /, start=0)&gt;,
+  &#x27;vars&#x27;: &lt;function vars&gt;,
+  &#x27;None&#x27;: None,
+  &#x27;Ellipsis&#x27;: Ellipsis,
+  &#x27;NotImplemented&#x27;: NotImplemented,
+  &#x27;False&#x27;: False,
+  &#x27;True&#x27;: True,
+  &#x27;bool&#x27;: bool,
+  &#x27;memoryview&#x27;: memoryview,
+  &#x27;bytearray&#x27;: bytearray,
+  &#x27;bytes&#x27;: bytes,
+  &#x27;classmethod&#x27;: classmethod,
+  &#x27;complex&#x27;: complex,
+  &#x27;dict&#x27;: dict,
+  &#x27;enumerate&#x27;: enumerate,
+  &#x27;filter&#x27;: filter,
+  &#x27;float&#x27;: float,
+  &#x27;frozenset&#x27;: frozenset,
+  &#x27;property&#x27;: property,
+  &#x27;int&#x27;: int,
+  &#x27;list&#x27;: list,
+  &#x27;map&#x27;: map,
+  &#x27;object&#x27;: object,
+  &#x27;range&#x27;: range,
+  &#x27;reversed&#x27;: reversed,
+  &#x27;set&#x27;: set,
+  &#x27;slice&#x27;: slice,
+  &#x27;staticmethod&#x27;: staticmethod,
+  &#x27;str&#x27;: str,
+  &#x27;super&#x27;: super,
+  &#x27;tuple&#x27;: tuple,
+  &#x27;type&#x27;: type,
+  &#x27;zip&#x27;: zip,
+  &#x27;__debug__&#x27;: True,
+  &#x27;BaseException&#x27;: BaseException,
+  &#x27;BaseExceptionGroup&#x27;: BaseExceptionGroup,
+  &#x27;Exception&#x27;: Exception,
+  &#x27;GeneratorExit&#x27;: GeneratorExit,
+  &#x27;KeyboardInterrupt&#x27;: KeyboardInterrupt,
+  &#x27;SystemExit&#x27;: SystemExit,
+  &#x27;ArithmeticError&#x27;: ArithmeticError,
+  &#x27;AssertionError&#x27;: AssertionError,
+  &#x27;AttributeError&#x27;: AttributeError,
+  &#x27;BufferError&#x27;: BufferError,
+  &#x27;EOFError&#x27;: EOFError,
+  &#x27;ImportError&#x27;: ImportError,
+  &#x27;LookupError&#x27;: LookupError,
+  &#x27;MemoryError&#x27;: MemoryError,
+  &#x27;NameError&#x27;: NameError,
+  &#x27;OSError&#x27;: OSError,
+  &#x27;ReferenceError&#x27;: ReferenceError,
+  &#x27;RuntimeError&#x27;: RuntimeError,
+  &#x27;StopAsyncIteration&#x27;: StopAsyncIteration,
+  &#x27;StopIteration&#x27;: StopIteration,
+  &#x27;SyntaxError&#x27;: SyntaxError,
+  &#x27;SystemError&#x27;: SystemError,
+  &#x27;TypeError&#x27;: TypeError,
+  &#x27;ValueError&#x27;: ValueError,
+  &#x27;Warning&#x27;: Warning,
+  &#x27;FloatingPointError&#x27;: FloatingPointError,
+  &#x27;OverflowError&#x27;: OverflowError,
+  &#x27;ZeroDivisionError&#x27;: ZeroDivisionError,
+  &#x27;BytesWarning&#x27;: BytesWarning,
+  &#x27;DeprecationWarning&#x27;: DeprecationWarning,
+  &#x27;EncodingWarning&#x27;: EncodingWarning,
+  &#x27;FutureWarning&#x27;: FutureWarning,
+  &#x27;ImportWarning&#x27;: ImportWarning,
+  &#x27;PendingDeprecationWarning&#x27;: PendingDeprecationWarning,
+  &#x27;ResourceWarning&#x27;: ResourceWarning,
+  &#x27;RuntimeWarning&#x27;: RuntimeWarning,
+  &#x27;SyntaxWarning&#x27;: SyntaxWarning,
+  &#x27;UnicodeWarning&#x27;: UnicodeWarning,
+  &#x27;UserWarning&#x27;: UserWarning,
+  &#x27;BlockingIOError&#x27;: BlockingIOError,
+  &#x27;ChildProcessError&#x27;: ChildProcessError,
+  &#x27;ConnectionError&#x27;: ConnectionError,
+  &#x27;FileExistsError&#x27;: FileExistsError,
+  &#x27;FileNotFoundError&#x27;: FileNotFoundError,
+  &#x27;InterruptedError&#x27;: InterruptedError,
+  &#x27;IsADirectoryError&#x27;: IsADirectoryError,
+  &#x27;NotADirectoryError&#x27;: NotADirectoryError,
+  &#x27;PermissionError&#x27;: PermissionError,
+  &#x27;ProcessLookupError&#x27;: ProcessLookupError,
+  &#x27;TimeoutError&#x27;: TimeoutError,
+  &#x27;IndentationError&#x27;: IndentationError,
+  &#x27;_IncompleteInputError&#x27;: _IncompleteInputError,
+  &#x27;IndexError&#x27;: IndexError,
+  &#x27;KeyError&#x27;: KeyError,
+  &#x27;ModuleNotFoundError&#x27;: ModuleNotFoundError,
+  &#x27;NotImplementedError&#x27;: NotImplementedError,
+  &#x27;PythonFinalizationError&#x27;: PythonFinalizationError,
+  &#x27;RecursionError&#x27;: RecursionError,
+  &#x27;UnboundLocalError&#x27;: UnboundLocalError,
+  &#x27;UnicodeError&#x27;: UnicodeError,
+  &#x27;BrokenPipeError&#x27;: BrokenPipeError,
+  &#x27;ConnectionAbortedError&#x27;: ConnectionAbortedError,
+  &#x27;ConnectionRefusedError&#x27;: ConnectionRefusedError,
+  &#x27;ConnectionResetError&#x27;: ConnectionResetError,
+  &#x27;TabError&#x27;: TabError,
+  &#x27;UnicodeDecodeError&#x27;: UnicodeDecodeError,
+  &#x27;UnicodeEncodeError&#x27;: UnicodeEncodeError,
+  &#x27;UnicodeTranslateError&#x27;: UnicodeTranslateError,
+  &#x27;ExceptionGroup&#x27;: ExceptionGroup,
+  &#x27;EnvironmentError&#x27;: OSError,
+  &#x27;IOError&#x27;: OSError,
+  &#x27;WindowsError&#x27;: OSError,
+  &#x27;open&#x27;: &lt;function _io.open(file, mode=&#x27;r&#x27;, buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)&gt;,
+  &#x27;copyright&#x27;: Copyright (c) 2001 Python Software Foundation.
+  All Rights Reserved.
+  
+  Copyright (c) 2000 BeOpen.com.
+  All Rights Reserved.
+  
+  Copyright (c) 1995-2001 Corporation for National Research Initiatives.
+  All Rights Reserved.
+  
+  Copyright (c) 1991-1995 Stichting Mathematisch Centrum, Amsterdam.
+  All Rights Reserved.,
+  &#x27;credits&#x27;: Thanks to CWI, CNRI, BeOpen, Zope Corporation, the Python Software
+  Foundation, and a cast of thousands for supporting Python
+  development.  See www.python.org for more information.,
+  &#x27;license&#x27;: Type license() to see the full license text,
+  &#x27;help&#x27;: Type help() for interactive help, or help(object) for help about object.,
+  &#x27;execfile&#x27;: &lt;function _pydev_bundle._pydev_execfile.execfile(file, glob=None, loc=None)&gt;,
+  &#x27;runfile&#x27;: &lt;function _pydev_bundle.pydev_umd.runfile(filename, args=None, wdir=None, namespace=None)&gt;,
+  &#x27;__IPYTHON__&#x27;: True,
+  &#x27;display&#x27;: &lt;function IPython.core.display_functions.display(*objs, include=None, exclude=None, metadata=None, transient=None, display_id=None, raw=False, clear=False, **kwargs)&gt;,
+  &#x27;get_ipython&#x27;: &lt;bound method InteractiveShell.get_ipython of &lt;ipykernel.zmqshell.ZMQInteractiveShell object at 0x00000297674A9400&gt;&gt;},
+ &#x27;annotations&#x27;: _Feature((3, 7, 0, &#x27;beta&#x27;, 1), None, 16777216),
+ &#x27;csv&#x27;: &lt;module &#x27;csv&#x27; from &#x27;C:\\Python314\\Lib\\csv.py&#x27;&gt;,
+ &#x27;random&#x27;: &lt;module &#x27;random&#x27; from &#x27;C:\\Python314\\Lib\\random.py&#x27;&gt;,
+ &#x27;statistics&#x27;: &lt;module &#x27;statistics&#x27; from &#x27;C:\\Python314\\Lib\\statistics.py&#x27;&gt;,
+ &#x27;time&#x27;: &lt;module &#x27;time&#x27; (built-in)&gt;,
+ &#x27;Counter&#x27;: collections.Counter,
+ &#x27;defaultdict&#x27;: collections.defaultdict,
+ &#x27;Path&#x27;: pathlib.Path,
+ &#x27;cv2&#x27;: &lt;module &#x27;cv2&#x27; from &#x27;c:\\C_PROJECTS\\VISION POR COMPUTADOR\\.venv\\Lib\\site-packages\\cv2\\__init__.py&#x27;&gt;,
+ &#x27;np&#x27;: &lt;module &#x27;numpy&#x27; from &#x27;c:\\C_PROJECTS\\VISION POR COMPUTADOR\\.venv\\Lib\\site-packages\\numpy\\__init__.py&#x27;&gt;,
+ &#x27;pd&#x27;: &lt;module &#x27;pandas&#x27; from &#x27;c:\\C_PROJECTS\\VISION POR COMPUTADOR\\.venv\\Lib\\site-packages\\pandas\\__init__.py&#x27;&gt;,
+ &#x27;plt&#x27;: &lt;module &#x27;matplotlib.pyplot&#x27; from &#x27;c:\\C_PROJECTS\\VISION POR COMPUTADOR\\.venv\\Lib\\site-packages\\matplotlib\\pyplot.py&#x27;&gt;,
+ &#x27;ROOT&#x27;: WindowsPath(&#x27;C:/C_PROJECTS/VISION POR COMPUTADOR/Proyecto Integrador P1&#x27;),
+ &#x27;IMAGE_DIR&#x27;: WindowsPath(&#x27;C:/C_PROJECTS/VISION POR COMPUTADOR/Proyecto Integrador P1/data/propio/imagenes&#x27;),
+ &#x27;META_DIR&#x27;: WindowsPath(&#x27;C:/C_PROJECTS/VISION POR COMPUTADOR/Proyecto Integrador P1/metadata&#x27;),
+ &#x27;RESULTS_DIR&#x27;: WindowsPath(&#x27;C:/C_PROJECTS/VISION POR COMPUTADOR/Proyecto Integrador P1/resultados&#x27;),
+ &#x27;FIGURES_DIR&#x27;: WindowsPath(&#x27;C:/C_PROJECTS/VISION POR COMPUTADOR/Proyecto Integrador P1/resultados/figuras&#x27;),
+ &#x27;SPLIT_CSV&#x27;: WindowsPath(&#x27;C:/C_PROJECTS/VISION POR COMPUTADOR/Proyecto Integrador P1/metadata/split_fase0.csv&#x27;),
+ &#x27;BASELINE_CSV&#x27;: WindowsPath(&#x27;C:/C_PROJECTS/VISION POR COMPUTADOR/Proyecto Integrador P1/resultados/fase0_baseline_preprocesamiento.csv&#x27;),
+ &#x27;SEED&#x27;: 42,
+ &#x27;SPLIT_COUNTS&#x27;: {&#x27;train&#x27;: 85, &#x27;val&#x27;: 18, &#x27;test&#x27;: 18},
+ &#x27;load_inventory&#x27;: &lt;function __main__.load_inventory() -&gt; &#x27;list[dict[str, str | int]]&#x27;&gt;,
+ &#x27;create_split&#x27;: &lt;function __main__.create_split(rows: &#x27;list[dict[str, str | int]]&#x27;) -&gt; &#x27;list[dict[str, str | int]]&#x27;&gt;,
+ &#x27;preprocess_bgr&#x27;: &lt;function __main__.preprocess_bgr(image_bgr: &#x27;np.ndarray&#x27;, size: &#x27;int&#x27; = 224) -&gt; &#x27;tuple[np.ndarray, np.ndarray]&#x27;&gt;,
+ &#x27;segment_baseline&#x27;: &lt;function __main__.segment_baseline(processed_rgb: &#x27;np.ndarray&#x27;) -&gt; &#x27;np.ndarray&#x27;&gt;,
+ &#x27;create_annotation_manifest&#x27;: &lt;function __main__.create_annotation_manifest(rows: &#x27;list[dict[str, str | int]]&#x27;, split: &#x27;list[dict[str, str | int]]&#x27;) -&gt; &#x27;Path&#x27;&gt;,
+ &#x27;run_baseline&#x27;: &lt;function __main__.run_baseline(rows: &#x27;list[dict[str, str | int]]&#x27;) -&gt; &#x27;tuple[pd.DataFrame, Path]&#x27;&gt;,
+ &#x27;write_readme&#x27;: &lt;function __main__.write_readme(split: &#x27;list[dict[str, str | int]]&#x27;, baseline: &#x27;pd.DataFrame&#x27;, annotation_path: &#x27;Path&#x27;) -&gt; &#x27;Path&#x27;&gt;,
+ &#x27;main&#x27;: &lt;function __main__.main() -&gt; &#x27;None&#x27;&gt;}</pre><h2>2. Resumen del split y del baseline</h2><p>El tiempo es una medición local del preprocesamiento clásico por imagen; no es tiempo de inferencia de un modelo.</p><pre>import pandas as pd
+
+raiz = script.parent.parent
+split = pd.read_csv(raiz / &quot;metadata&quot; / &quot;split_fase0.csv&quot;)
+baseline = pd.read_csv(raiz / &quot;resultados&quot; / &quot;fase0_baseline_preprocesamiento.csv&quot;)
+anotaciones = pd.read_csv(raiz / &quot;metadata&quot; / &quot;anotaciones_fase0.csv&quot;)
+print(&quot;Particiones:&quot;)
+display(split[&quot;particion&quot;].value_counts().reindex([&quot;train&quot;, &quot;val&quot;, &quot;test&quot;]))
+print(&quot;\nPartición por tipo de muestra:&quot;)
+display(pd.crosstab(split[&quot;tipo&quot;], split[&quot;particion&quot;]))
+print(f&quot;\nImágenes procesadas: {len(baseline)}&quot;)
+print(f&quot;Mediana local de latencia: {baseline[&#x27;tiempo_mediano_ms_local_3_repeticiones&#x27;].median():.3f} ms/imagen&quot;)
+print(&quot;Máscaras pendientes de anotación manual:&quot;, len(anotaciones))
+print(&quot;Dice: no calculado hasta aprobar máscaras de referencia.&quot;)</pre><pre>Particiones:
+</pre><pre>particion
+train    85
+val      18
+test     18
+Name: count, dtype: int64</pre><pre>
+Partición por tipo de muestra:
+</pre><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>particion</th>
+      <th>test</th>
+      <th>train</th>
+      <th>val</th>
+    </tr>
+    <tr>
+      <th>tipo</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>escena_estante</th>
+      <td>8</td>
+      <td>55</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>producto_individual</th>
+      <td>10</td>
+      <td>30</td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+</div><pre>
+Imágenes procesadas: 121
+Mediana local de latencia: 10.573 ms/imagen
+Máscaras pendientes de anotación manual: 20
+Dice: no calculado hasta aprobar máscaras de referencia.
+</pre><h2>3. Qué falta para cerrar Fase 0</h2><p></p><p>1. Completar `sesion_captura` en los registros con información real y regenerar el split agrupando por sesión.</p><p>2. Ejecutar `python scripts/anotar_mascaras.py` y trazar las veinte máscaras listadas en `metadata/anotaciones_fase0.csv`. Cada PNG debe tener el tamaño de su imagen original, con `0` para fondo y `255` para producto. Controles: clic para puntos, Enter para guardar, U para deshacer, R para limpiar, N para saltar, Q para salir.</p><p>3. Calcular Dice macro del baseline sobre las máscaras aprobadas de validación. Mantener las máscaras de `test` sin consultar hasta congelar los parámetros.</p><p></p><p>No sustituir estas máscaras por umbralización automática: esa salida puede ser la predicción que se evalúa, no su propia referencia.</p>

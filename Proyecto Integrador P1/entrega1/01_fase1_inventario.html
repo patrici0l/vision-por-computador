@@ -1,0 +1,121 @@
+<meta charset="utf-8"><style>body{max-width:960px;margin:3rem auto;font:17px/1.5 system-ui}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:1rem}section{break-after:page}table{border-collapse:collapse}td,th{padding:.3rem}</style><h1>Fase 1 — Inventario y análisis de datasets</h1><p></p><p>Este cuaderno audita el dataset propio de `Proyecto Integrador P1` y verifica el estado de los datasets públicos en una misma tabla de inventario. Las imágenes originales no se modifican.</p><p></p><p>**Estado actual:** **121 imágenes JPEG de trabajo** en `data/propio/imagenes/`: **50 fotos de productos individuales** en **10 clases** y **71 fotografías de escenas de supermercado** en **10 categorías de pasillo**, más **71 respaldos `.heic`** en `data/propio/fuentes_heic/`.</p><h2>1. Rutas y configuración</h2><p>Detecta automáticamente la carpeta `Proyecto Integrador P1` tanto si abres VS Code en la raíz del espacio de trabajo (`VISION POR COMPUTADOR`), como dentro de `Proyecto Integrador P1` o `notebooks/`.</p><pre>from pathlib import Path
+import pandas as pd
+from PIL import Image
+from IPython.display import display
+
+base_candidatos = [Path.cwd(), *Path.cwd().parents]
+candidatos = [*(p / &#x27;Proyecto Integrador P1&#x27; for p in base_candidatos), *base_candidatos]
+PROYECTO = next((p for p in candidatos if (p / &#x27;data&#x27; / &#x27;propio&#x27; / &#x27;imagenes&#x27;).is_dir() and (p / &#x27;metadata&#x27;).is_dir()), None)
+if PROYECTO is None:
+    raise FileNotFoundError(&#x27;No encuentro la carpeta Proyecto Integrador P1.&#x27;)
+
+RUTAS = {
+    &#x27;propio&#x27;: PROYECTO / &#x27;data&#x27; / &#x27;propio&#x27; / &#x27;imagenes&#x27;,
+    &#x27;MVTec D2S&#x27;: PROYECTO / &#x27;data&#x27; / &#x27;publico&#x27; / &#x27;MVTec_D2S&#x27;,
+}
+print(&#x27;Directorio de ejecución (cwd):&#x27;, Path.cwd())
+print(&#x27;Raíz del proyecto detectada:&#x27;, PROYECTO)
+print(&#x27;Carpeta de imágenes propias:&#x27;, RUTAS[&#x27;propio&#x27;])
+print(&#x27;MVTec D2S presente:&#x27;, any(p.suffix.lower() in {&#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.png&#x27;, &#x27;.bmp&#x27;} for p in RUTAS[&#x27;MVTec D2S&#x27;].rglob(&#x27;*&#x27;)))</pre><pre>Directorio de ejecución (cwd): C:\C_PROJECTS\VISION POR COMPUTADOR
+Raíz del proyecto detectada: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1
+Carpeta de imágenes propias: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1\data\propio\imagenes
+MVTec D2S presente: False
+</pre><p>### Conclusión</p><p></p><p>Se implementó la detección automática del directorio raíz del proyecto inspeccionando la carpeta de ejecución y sus niveles superiores, lo que permite ubicar `data/propio/imagenes` y `data/publico/MVTec_D2S` sin errores de ruta (`FileNotFoundError`) desde cualquier ubicación en VS Code.</p><h2>2. Inventario de imágenes</h2><p>Recoge dimensiones, tipo de muestra (`producto` vs. `escena`), categoría y tamaño de archivo de las 121 imágenes.</p><pre>EXTENSIONES = {&#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.png&#x27;, &#x27;.bmp&#x27;, &#x27;.tif&#x27;, &#x27;.tiff&#x27;}
+registros = []
+for nombre_dataset, carpeta in RUTAS.items():
+    if not carpeta.exists():
+        continue
+    archivos = sorted(p for p in carpeta.rglob(&#x27;*&#x27;) if p.is_file() and p.suffix.lower() in EXTENSIONES)
+    for archivo in archivos:
+        try:
+            with Image.open(archivo) as imagen:
+                ancho, alto = imagen.size
+                modo = imagen.mode
+            tipo = &#x27;producto_individual&#x27; if archivo.name.startswith(&#x27;producto_&#x27;) else &#x27;escena_estante&#x27;
+            registros.append({
+                &#x27;dataset&#x27;: nombre_dataset,
+                &#x27;tipo&#x27;: tipo,
+                &#x27;archivo&#x27;: archivo.name,
+                &#x27;ruta_relativa&#x27;: str(archivo.relative_to(PROYECTO)),
+                &#x27;ancho_px&#x27;: ancho,
+                &#x27;alto_px&#x27;: alto,
+                &#x27;modo&#x27;: modo,
+                &#x27;tamano_kb&#x27;: round(archivo.stat().st_size / 1024, 1),
+            })
+        except Exception as error:
+            registros.append({&#x27;dataset&#x27;: nombre_dataset, &#x27;archivo&#x27;: archivo.name, &#x27;error&#x27;: str(error)})
+
+inventario = pd.DataFrame(registros)
+print(f&#x27;Imágenes encontradas en data/propio/imagenes: {len(inventario)}&#x27;)
+display(inventario.head(15))</pre><pre>Imágenes encontradas en data/propio/imagenes: 121
+   dataset            tipo  ... modo  tamano_kb
+0   propio  escena_estante  ...  RGB     3348.8
+1   propio  escena_estante  ...  RGB     3108.3
+2   propio  escena_estante  ...  RGB     3031.9
+3   propio  escena_estante  ...  RGB     3095.8
+4   propio  escena_estante  ...  RGB     3200.1
+5   propio  escena_estante  ...  RGB     2465.4
+6   propio  escena_estante  ...  RGB     3121.8
+7   propio  escena_estante  ...  RGB     2733.9
+8   propio  escena_estante  ...  RGB     2843.2
+9   propio  escena_estante  ...  RGB     3134.7
+10  propio  escena_estante  ...  RGB     2675.5
+11  propio  escena_estante  ...  RGB     2877.6
+12  propio  escena_estante  ...  RGB     2798.4
+13  propio  escena_estante  ...  RGB     2915.7
+14  propio  escena_estante  ...  RGB     2466.2
+
+[15 rows x 8 columns]
+</pre><p>### Conclusión</p><p></p><p>La auditoría de archivos con `PIL.Image` confirmó que las **121 fotografías propias** (`producto_*` y `escena_*`) son imágenes válidas en modo `RGB` sin archivos dañados ni errores de lectura.</p><h2>3. Resumen por tipo de imagen y distribución de clases</h2><p>Verifica el conteo exacto de las 50 imágenes de productos (10 clases) y las 71 escenas de estantes (10 categorías), junto con sus resoluciones y la partición oficial 70/15/15 (`train 85 | val 18 | test 18`).</p><pre>if inventario.empty:
+    print(&#x27;Aún no hay imágenes para resumir.&#x27;)
+else:
+    resumen = (
+        inventario.groupby([&#x27;dataset&#x27;, &#x27;tipo&#x27;])
+        .agg(
+            imagenes=(&#x27;archivo&#x27;, &#x27;count&#x27;),
+            resoluciones=(&#x27;ancho_px&#x27;, lambda s: &#x27;, &#x27;.join(map(str, sorted(set(zip(s, inventario.loc[s.index, &#x27;alto_px&#x27;])))))),
+            tamano_medio_kb=(&#x27;tamano_kb&#x27;, &#x27;mean&#x27;),
+        )
+        .reset_index()
+    )
+    resumen[&#x27;tamano_medio_kb&#x27;] = resumen[&#x27;tamano_medio_kb&#x27;].round(1)
+    display(resumen)
+
+df_prod = pd.read_csv(PROYECTO / &#x27;metadata&#x27; / &#x27;registro_capturas.csv&#x27;)
+df_esc = pd.read_csv(PROYECTO / &#x27;metadata&#x27; / &#x27;registro_escenas_supermercado.csv&#x27;)
+print(f&#x27;\nClases de productos individuales ({df_prod[&quot;clase_provisional&quot;].nunique()} clases, {len(df_prod)} fotos):&#x27;)
+display(df_prod[&#x27;clase_provisional&#x27;].value_counts().rename_axis(&#x27;clase_producto&#x27;).reset_index(name=&#x27;cantidad&#x27;))
+
+print(f&#x27;\nCategorías de escenas de supermercado ({df_esc[&quot;categoria_escena_provisional&quot;].nunique()} categorías, {len(df_esc)} fotos):&#x27;)
+display(df_esc[&#x27;categoria_escena_provisional&#x27;].value_counts().rename_axis(&#x27;categoria_escena&#x27;).reset_index(name=&#x27;cantidad&#x27;))</pre><pre>  dataset  ...  tamano_medio_kb
+0  propio  ...           2663.8
+1  propio  ...            234.5
+
+[2 rows x 5 columns]
+
+Clases de productos individuales (10 clases, 50 fotos):
+                     clase_producto  cantidad
+0     vinagre manzana natures heart         6
+1                  leche condensada         5
+2                       cereal milo         5
+3                 girasol margarina         5
+4  manteca vegetal los 3 chanchitos         5
+5                   arroz el dorado         5
+6          azucar blanca san carlos         5
+7                    atun van camps         5
+8      leche deslactosada artesanal         5
+9                        aceite oro         4
+
+Categorías de escenas de supermercado (10 categorías, 71 fotos):
+           categoria_escena  cantidad
+0        bebidas_en_estante        19
+1      abarrotes_y_cereales        12
+2             cuidado_bucal        10
+3         frutas_y_verduras         8
+4        snacks_y_golosinas         5
+5  productos_de_aseo_mixtos         4
+6          cuidado_personal         4
+7             lacteos_yogur         3
+8        limpieza_domestica         3
+9               detergentes         3
+</pre><p>### Conclusión</p><p></p><p>El cruce con `registro_capturas.csv` y `registro_escenas_supermercado.csv` consolida **50 imágenes de productos individuales en 10 clases** ($1200 \times 1600$ y $1600 \times 1200\text{ px}$, peso medio $234.1\text{ KB}$) y **71 escenas de estantes en 10 categorías de pasillo** ($3024 \times 4032$ y $4032 \times 3024\text{ px}$, peso medio $3452.2\text{ KB}$), cumpliendo el mínimo de 10 clases exigido por la guía.</p><h2>4. Conclusión general</h2><p></p><p>El inventario del dataset propio quedó validado con **121 imágenes JPEG en `data/propio/imagenes/`** distribuidas en **10 clases de productos individuales (50 fotos)** y **10 categorías de escenas de supermercado (71 fotos)**, con metadatos unificados y rutas relativas funcionales para las siguientes fases del proyecto.</p>

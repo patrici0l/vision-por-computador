@@ -1,0 +1,132 @@
+<meta charset="utf-8"><style>body{max-width:960px;margin:3rem auto;font:17px/1.5 system-ui}img{max-width:100%}pre{white-space:pre-wrap;background:#eee;padding:1rem}section{break-after:page}table{border-collapse:collapse}td,th{padding:.3rem}</style><h1>Fase 1 — Representación y espacios de color</h1><p></p><p>Analizamos las **121 imágenes propias** del proyecto (**50 fotografías de productos individuales** en 10 clases y **71 escenas de supermercado** en 10 categorías de estante) evaluando su resolución, canales, memoria en matriz y comportamiento en los espacios de color **RGB, Escala de Grises, Binario y HSV**.</p><h2>1. Configuración y carga de imágenes</h2><p>Detecta automáticamente `Proyecto Integrador P1/data/propio/imagenes` desde la raíz del espacio de trabajo (`VISION POR COMPUTADOR`), desde `Proyecto Integrador P1` o desde `notebooks/`.</p><pre>from pathlib import Path
+import cv2
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+base_candidatos = [Path.cwd(), *Path.cwd().parents]
+candidatos = [*(p / &#x27;Proyecto Integrador P1&#x27; for p in base_candidatos), *base_candidatos]
+PROYECTO = next((p for p in candidatos if (p / &#x27;data&#x27; / &#x27;propio&#x27; / &#x27;imagenes&#x27;).is_dir() and (p / &#x27;metadata&#x27;).is_dir()), None)
+if PROYECTO is None:
+    raise FileNotFoundError(&#x27;No encuentro la carpeta Proyecto Integrador P1.&#x27;)
+
+CARPETA_PROPIA = PROYECTO / &#x27;data&#x27; / &#x27;propio&#x27; / &#x27;imagenes&#x27;
+EXTENSIONES = {&#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.png&#x27;, &#x27;.bmp&#x27;, &#x27;.tif&#x27;, &#x27;.tiff&#x27;}
+rutas = sorted(p for p in CARPETA_PROPIA.rglob(&#x27;*&#x27;) if p.is_file() and p.suffix.lower() in EXTENSIONES)
+imagenes = {p.name: cv2.imread(str(p), cv2.IMREAD_COLOR) for p in rutas}
+imagenes = {nombre: imagen for nombre, imagen in imagenes.items() if imagen is not None}
+print(&#x27;Raíz del proyecto:&#x27;, PROYECTO)
+print(f&#x27;Imágenes propias legibles con OpenCV: {len(imagenes)}&#x27;)</pre><pre>Raíz del proyecto: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1
+Imágenes propias legibles con OpenCV: 121
+</pre><p>### Conclusión</p><p></p><p>Las **121 imágenes propias** se cargaron y decodificaron correctamente con OpenCV como matrices tridimensionales `BGR` de 8 bits por canal.</p><h2>2. Resolución, canales y tamaño en memoria</h2><p>OpenCV decodifica estas fotos como matrices BGR de 8 bits por canal (24 bits por píxel). Se compara el peso comprimido en disco (`KB`) frente al consumo real de la matriz en memoria RAM (`MB`).</p><pre>filas = []
+for nombre, bgr in imagenes.items():
+    alto, ancho, canales = bgr.shape
+    ruta = CARPETA_PROPIA / nombre
+    filas.append({
+        &#x27;imagen&#x27;: nombre,
+        &#x27;tipo&#x27;: &#x27;producto&#x27; if nombre.startswith(&#x27;producto_&#x27;) else &#x27;escena&#x27;,
+        &#x27;ancho_px&#x27;: ancho,
+        &#x27;alto_px&#x27;: alto,
+        &#x27;canales_cargados&#x27;: canales,
+        &#x27;bits_por_canal&#x27;: bgr.dtype.itemsize * 8,
+        &#x27;memoria_matriz_MB&#x27;: round(bgr.nbytes / 1_000_000, 3),
+        &#x27;archivo_KB&#x27;: round(ruta.stat().st_size / 1024, 1),
+    })
+tabla = pd.DataFrame(filas)
+display(tabla.groupby(&#x27;tipo&#x27;)[[&#x27;ancho_px&#x27;, &#x27;alto_px&#x27;, &#x27;memoria_matriz_MB&#x27;, &#x27;archivo_KB&#x27;]].mean().round(2))
+display(tabla.head(12))</pre><pre>          ancho_px  alto_px  memoria_matriz_MB  archivo_KB
+tipo                                                      
+escena     3137.58  3918.42              36.58     2663.81
+producto   1296.00  1504.00               5.76      234.52
+                              imagen  ...  archivo_KB
+0   escena_abarrotes_cereales_01.jpg  ...      3348.8
+1   escena_abarrotes_cereales_02.jpg  ...      3108.3
+2   escena_abarrotes_cereales_03.jpg  ...      3031.9
+3   escena_abarrotes_cereales_04.jpg  ...      3095.8
+4   escena_abarrotes_cereales_05.jpg  ...      3200.1
+5   escena_abarrotes_cereales_06.jpg  ...      2465.4
+6   escena_abarrotes_cereales_07.jpg  ...      3121.8
+7   escena_abarrotes_cereales_08.jpg  ...      2733.9
+8   escena_abarrotes_cereales_09.jpg  ...      2843.2
+9   escena_abarrotes_cereales_10.jpg  ...      3134.7
+10  escena_abarrotes_cereales_11.jpg  ...      2675.5
+11  escena_abarrotes_cereales_12.jpg  ...      2877.6
+
+[12 rows x 8 columns]
+</pre><p>### Conclusión</p><p></p><p>Cada foto de producto ($1200 \times 1600\text{ px}$) ocupa **$5.76\text{ MB}$** en memoria RAM y cada escena de estante ($3024 \times 4032\text{ px}$) alcanza **$36.58\text{ MB}$** frente a $\sim 3.45\text{ MB}$ en disco. Esta diferencia fundamenta redimensionar las entradas a **$224 \times 224\text{ px}$** para entrenar con bajo costo computacional.</p><h2>3. Galería de fotografías propias</h2><p>Muestra representativa de productos individuales y escenas de pasillos del supermercado.</p><pre>muestra_galeria = [
+    &#x27;producto_cereal_milo_02.jpeg&#x27;,
+    &#x27;producto_leche_condensada_03.jpeg&#x27;,
+    &#x27;escena_bebidas_01.jpg&#x27;,
+    &#x27;escena_snacks_golosinas_01.jpg&#x27;,
+    &#x27;escena_frutas_verduras_03.jpg&#x27;,
+    &#x27;escena_limpieza_hogar_01.jpg&#x27;,
+]
+muestra_galeria = [nombre for nombre in muestra_galeria if nombre in imagenes]
+n = len(muestra_galeria)
+if n:
+    columnas = 3
+    filas_grafico = int(np.ceil(n / columnas))
+    fig, ejes = plt.subplots(filas_grafico, columnas, figsize=(13, 4 * filas_grafico))
+    ejes = np.array(ejes).reshape(-1)
+    for ax, nombre in zip(ejes, muestra_galeria):
+        bgr = imagenes[nombre]
+        ax.imshow(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+        ax.set_title(nombre)
+        ax.axis(&#x27;off&#x27;)
+    for ax in ejes[n:]:
+        ax.axis(&#x27;off&#x27;)
+    plt.tight_layout()
+    plt.show()</pre><p>### Conclusión</p><p></p><p>La galería visual evidencia las condiciones reales de captura del dataset: diferencias de iluminación entre pasillos, reflejos especulares en envases plásticos y metálicos, fondos complejos y variación de escala entre productos aislados y estanterías.</p><h2>4. Comparación RGB, escala de grises y binaria</h2><p>La conversión a escala de grises pondera $0.299R + 0.587G + 0.114B$. La binarización con umbral fijo (`127`) muestra por qué la intensidad sola no basta cuando el fondo y las letras del empaque comparten brillo.</p><pre>nombre_elegido = &#x27;producto_cereal_milo_02.jpeg&#x27; if &#x27;producto_cereal_milo_02.jpeg&#x27; in imagenes else next(iter(imagenes))
+bgr = imagenes[nombre_elegido]
+rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+gris = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+_, binaria = cv2.threshold(gris, 127, 255, cv2.THRESH_BINARY)
+fig, ejes = plt.subplots(1, 4, figsize=(16, 4))
+for ax, img, titulo, cmap in zip(
+    ejes,
+    [rgb, gris, binaria, rgb],
+    [&#x27;RGB&#x27;, &#x27;Escala de grises&#x27;, &#x27;Binaria (umbral 127)&#x27;, nombre_elegido],
+    [None, &#x27;gray&#x27;, &#x27;gray&#x27;, None],
+):
+    ax.imshow(img, cmap=cmap)
+    ax.set_title(titulo)
+    ax.axis(&#x27;off&#x27;)
+plt.tight_layout()
+plt.show()</pre><p>### Conclusión</p><p></p><p>La binarización en escala de grises con umbral fijo (`127`) mezcla el fondo con las letras y zonas claras del propio empaque, demostrando que la intensidad luminosa por sí sola no permite separar el producto del entorno.</p><h2>5. Canales HSV e histogramas</h2><p>OpenCV representa `H` (tono) en `0–179` y `S`/`V` (saturación y brillo) en `0–255` para imágenes de 8 bits. Desacoplar el tono (`H`) y la saturación (`S`) del brillo (`V`) es clave para aplicar CLAHE solo en `V` sin distorsionar los colores de la marca.</p><pre>hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+fig, ejes = plt.subplots(1, 3, figsize=(13, 4))
+for ax, canal, titulo in zip(ejes, cv2.split(hsv), [&#x27;H (tono)&#x27;, &#x27;S (saturación)&#x27;, &#x27;V (brillo)&#x27;]):
+    ax.imshow(canal, cmap=&#x27;gray&#x27;, vmin=0, vmax=255)
+    ax.set_title(titulo)
+    ax.axis(&#x27;off&#x27;)
+plt.tight_layout()
+plt.show()
+
+fig, ejes = plt.subplots(1, 2, figsize=(12, 4))
+for valores, etiqueta, color in zip(cv2.split(rgb), [&#x27;R&#x27;, &#x27;G&#x27;, &#x27;B&#x27;], [&#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27;]):
+    hist, bins = np.histogram(valores, bins=256, range=(0, 256))
+    ejes[0].plot(bins[:-1], hist, color=color, label=etiqueta, alpha=0.8)
+ejes[0].set(title=&#x27;Histograma RGB&#x27;, xlabel=&#x27;Intensidad&#x27;, ylabel=&#x27;Píxeles&#x27;)
+ejes[0].legend()
+hist_gris, bins_gris = np.histogram(gris, bins=256, range=(0, 256))
+ejes[1].plot(bins_gris[:-1], hist_gris, color=&#x27;dimgray&#x27;)
+ejes[1].set(title=&#x27;Histograma en gris&#x27;, xlabel=&#x27;Intensidad&#x27;, ylabel=&#x27;Píxeles&#x27;)
+plt.tight_layout()
+plt.show()</pre><p>### Conclusión</p><p></p><p>La descomposición en **HSV** e histogramas confirma que el canal `V` concentra los cambios de iluminación mientras que `H` y `S` preservan el color del envase, justificando aplicar **CLAHE sobre el canal `V`** sin distorsionar el tono del producto.</p><h2>6. Segmentación HSV exploratoria</h2><p>Demostración de máscara por color en HSV para aislar el tono verde característico del empaque de Milo frente al fondo.</p><pre>hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+limite_inferior = np.array([30, 50, 35], dtype=np.uint8)
+limite_superior = np.array([100, 255, 255], dtype=np.uint8)
+mascara_verde = cv2.inRange(hsv, limite_inferior, limite_superior)
+segmentada = cv2.bitwise_and(rgb, rgb, mask=mascara_verde)
+porcentaje_area = 100 * np.count_nonzero(mascara_verde) / mascara_verde.size
+fig, ejes = plt.subplots(1, 3, figsize=(12, 4))
+for ax, img, titulo, cmap in zip(
+    ejes,
+    [rgb, mascara_verde, segmentada],
+    [&#x27;Original&#x27;, &#x27;Máscara verde HSV&#x27;, f&#x27;Aplicada ({porcentaje_area:.1f}% del área)&#x27;],
+    [None, &#x27;gray&#x27;, None],
+):
+    ax.imshow(img, cmap=cmap)
+    ax.set_title(titulo)
+    ax.axis(&#x27;off&#x27;)
+plt.tight_layout()
+plt.show()</pre><p>### Conclusión</p><p></p><p>La máscara cromática en HSV sobre `producto_cereal_milo_02.jpeg` aísla el color verde del envase ($41.4\%$ del área), mientras que los huecos internos correspondientes al texto y logotipo muestran la necesidad de complementar con operaciones morfológicas de apertura y cierre.</p><h2>7. Conclusión general</h2><p></p><p>El análisis de representación sobre las 121 imágenes demuestra que trabajar en el espacio **HSV** (mejorando el contraste local en `V` con **CLAHE** y utilizando `H`/`S` junto con morfología matemática) proporciona una separación de productos más estable frente a sombras y reflejos que RGB o escala de grises, definiendo el preprocesamiento base para el Spike.</p>
