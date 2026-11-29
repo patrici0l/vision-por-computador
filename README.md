@@ -24,7 +24,7 @@ El archivo principal de trabajo es [`practica1/practica1.ipynb`](practica1/pract
 
 El notebook sigue las secciones de la rúbrica: planteamiento del problema, requisitos y restricciones; construcción y análisis del dataset; representación de imágenes y espacios de color. Incluye observaciones y conclusiones por paso, galerías de imágenes propias y públicas, auditoría de etiquetas, distribución de clases y comparación de máscaras RGB/HSV.
 
-Para el análisis público se requiere la copia local de Grocery Store Dataset en `CLASES/datos/GroceryStoreDataset/dataset` o `practica1/datos/GroceryStoreDataset/dataset`, con sus imágenes, `classes.csv` y los manifiestos `train.txt`, `val.txt` y `test.txt`. Esta carpeta está excluida de Git: al compartir el proyecto hay que proporcionar también el dataset. El notebook conserva los originales y exporta las incidencias y duplicados exactos encontrados.
+Para el análisis público se requiere la copia local de Grocery Store Dataset en `Proyecto Integrador P1/data/publico/GroceryStoreDataset/dataset` o `CLASES/datos/GroceryStoreDataset/dataset`, con sus imágenes, `classes.csv` y los manifiestos `train.txt`, `val.txt` y `test.txt`. Esta carpeta está excluida de Git: al compartir el proyecto hay que proporcionar también el dataset. El notebook conserva los originales y exporta las incidencias y duplicados exactos encontrados.
 
 Instala las dependencias con `python -m pip install -r requirements.txt`. El cuaderno comienza con `producto_cereal_milo_02.jpeg` y segmentación verde.
 

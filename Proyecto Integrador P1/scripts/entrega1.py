@@ -6,7 +6,7 @@ from IPython.display import display
 from matplotlib import pyplot as plt
 roots=[Path.cwd(),*Path.cwd().parents]
 P=next(q for r in roots for q in (r,r/'Proyecto Integrador P1') if (q/'metadata/registro_capturas.csv').exists())
-G=Path(os.environ.get('GROCERY_DATASET',P.parent/'CLASES/datos/GroceryStoreDataset/dataset'))
+G=Path(os.environ.get('GROCERY_DATASET',P/'data/publico/GroceryStoreDataset/dataset'))
 out=P/'resultados/entrega1'
 out.mkdir(exist_ok=True,parents=True)
 src=P/'data/propio/imagenes'

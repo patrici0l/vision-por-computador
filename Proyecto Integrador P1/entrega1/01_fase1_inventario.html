@@ -13,14 +13,17 @@ RUTAS = {
     &#x27;propio&#x27;: PROYECTO / &#x27;data&#x27; / &#x27;propio&#x27; / &#x27;imagenes&#x27;,
     &#x27;MVTec D2S&#x27;: PROYECTO / &#x27;data&#x27; / &#x27;publico&#x27; / &#x27;MVTec_D2S&#x27;,
 }
+RUTA_GROCERY = PROYECTO / &#x27;data&#x27; / &#x27;publico&#x27; / &#x27;GroceryStoreDataset&#x27; / &#x27;dataset&#x27;
 print(&#x27;Directorio de ejecución (cwd):&#x27;, Path.cwd())
 print(&#x27;Raíz del proyecto detectada:&#x27;, PROYECTO)
 print(&#x27;Carpeta de imágenes propias:&#x27;, RUTAS[&#x27;propio&#x27;])
+print(&#x27;Grocery Store Dataset presente:&#x27;, (RUTA_GROCERY / &#x27;classes.csv&#x27;).is_file(), &#x27;-&gt;&#x27;, RUTA_GROCERY)
 print(&#x27;MVTec D2S presente:&#x27;, any(p.suffix.lower() in {&#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.png&#x27;, &#x27;.bmp&#x27;} for p in RUTAS[&#x27;MVTec D2S&#x27;].rglob(&#x27;*&#x27;)))</pre><pre>Directorio de ejecución (cwd): C:\C_PROJECTS\VISION POR COMPUTADOR
 Raíz del proyecto detectada: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1
 Carpeta de imágenes propias: C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1\data\propio\imagenes
+Grocery Store Dataset presente: True -&gt; C:\C_PROJECTS\VISION POR COMPUTADOR\Proyecto Integrador P1\data\publico\GroceryStoreDataset\dataset
 MVTec D2S presente: False
-</pre><p>### Conclusión</p><p></p><p>Se implementó la detección automática del directorio raíz del proyecto inspeccionando la carpeta de ejecución y sus niveles superiores, lo que permite ubicar `data/propio/imagenes` y `data/publico/MVTec_D2S` sin errores de ruta (`FileNotFoundError`) desde cualquier ubicación en VS Code.</p><h2>2. Inventario de imágenes</h2><p>Recoge dimensiones, tipo de muestra (`producto` vs. `escena`), categoría y tamaño de archivo de las 121 imágenes.</p><pre>EXTENSIONES = {&#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.png&#x27;, &#x27;.bmp&#x27;, &#x27;.tif&#x27;, &#x27;.tiff&#x27;}
+</pre><p>### Conclusión</p><p></p><p>Se implementó la detección automática del directorio raíz del proyecto inspeccionando la carpeta de ejecución y sus niveles superiores, lo que permite ubicar `data/propio/imagenes` y `data/publico/GroceryStoreDataset/dataset` sin errores de ruta (`FileNotFoundError`) desde cualquier ubicación en VS Code.</p><h2>2. Inventario de imágenes</h2><p>Recoge dimensiones, tipo de muestra (`producto` vs. `escena`), categoría y tamaño de archivo de las 121 imágenes.</p><pre>EXTENSIONES = {&#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.png&#x27;, &#x27;.bmp&#x27;, &#x27;.tif&#x27;, &#x27;.tiff&#x27;}
 registros = []
 for nombre_dataset, carpeta in RUTAS.items():
     if not carpeta.exists():

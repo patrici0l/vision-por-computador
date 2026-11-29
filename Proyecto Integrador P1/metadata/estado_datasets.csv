@@ -1,3 +1,4 @@
 ﻿dataset,rol,estado,anotaciones,observaciones
 Propio,Estantes y productos objetivo,En curso,Sin cajas ni máscaras,50 fotografías individuales en 10 clases de productos y 71 escenas multiclase; 121 JPEG de trabajo en data/propio/imagenes y 71 fuentes HEIC en data/propio/fuentes_heic; split 85/18/18 en metadata/split_fase0.csv.
-MVTec D2S,Público para segmentación,Por solicitar,Máscaras por píxel,Solicita completar formulario en MVTec; revisar particiones descargadas y licencia CC BY-NC-SA 4.0
+Grocery Store Dataset,Público para clasificación de productos,Disponible en data/publico/GroceryStoreDataset/dataset,Etiquetas finas (81 clases) y gruesas (43 grupos),5421 imágenes en particiones originales train/val/test verificadas en resultados/entrega1/inventario_publico.csv.
+MVTec D2S,Público opcional para segmentación,Por solicitar,Máscaras por píxel,Solicita completar formulario en MVTec; revisar particiones descargadas y licencia CC BY-NC-SA 4.0

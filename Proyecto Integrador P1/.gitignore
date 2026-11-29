@@ -1,4 +1,5 @@
-# Dataset público descargado; obtenerlo desde la página oficial de MVTec.
+# Datasets públicos descargados (excluidos de Git por tamaño)
+data/publico/GroceryStoreDataset/
 data/publico/MVTec_D2S/**
 !data/publico/MVTec_D2S/.gitkeep
 # Salidas generadas

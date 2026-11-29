@@ -17,7 +17,8 @@ El conjunto contiene **121 imágenes JPEG listas para OpenCV**: 50 fotos de prod
 ## Estructura
 - `data/propio/imagenes/`: archivos `producto_<categoria>_<numero>.jpeg` y `escena_<categoria>_<numero>.jpg`.
 - `data/propio/fuentes_heic/`: originales HEIC de las escenas.
-- `data/publico/MVTec_D2S/`: ubicación reservada para el dataset público pendiente de solicitar y descargar.
+- `data/publico/GroceryStoreDataset/`: copia local del Grocery Store Dataset (5.421 imágenes en 81 clases con particiones `train`, `val` y `test`).
+- `data/publico/MVTec_D2S/`: ubicación reservada para el dataset público opcional pendiente de solicitar y descargar.
 - `metadata/`: registros, protocolo de captura, split y estado de los datasets.
 - `scripts/fase0_preparacion.py`: genera el split provisional, el baseline y el manifiesto inicial para anotar máscaras.
 - `scripts/anotar_mascaras.py`: permite trazar manualmente los polígonos de referencia indicados en el manifiesto.
