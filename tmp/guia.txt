@@ -1,0 +1,212 @@
+﻿
+FORMATO DE GUÍA DE PRÁCTICA DE LABORATORIO / TALLERES / CENTROS DE SIMULACIÓN – PARA DOCENTES
+
+CARRERA: COMPUTACIÓN
+ASIGNATURA: VISIÓN POR COMPUTADOR
+NRO. PRÁCTICA:
+
+TÍTULO PRÁCTICA: Proyecto Integrador – Sistema inteligente de reconocimiento de productos en imágenes y video para retail e industria
+OBJETIVOS:
+Desarrollar técnicas de visión por computador para la adquisición, preprocesamiento, extracción de características y reconocimiento de productos.
+Desarrollar una solución que integre modelos de visión con información del negocio para resolver un problema real de retail o industria.
+INSTRUCCIONES:
+Revisar el contenido teórico de cada unidad y el material didáctico.
+
+Profundizar los conocimientos con los libros guía, los enlaces del material didáctico y fuentes académicas en línea.
+
+Desarrollar las actividades de cada fase (sección “ACTIVIDADES POR DESARROLLAR”) en cuadernos de Jupyter con código documentado.
+
+Subir al AVAC, en cada entrega, los cuadernos (.ipynb y .html), el informe técnico y los enlaces al dataset, repositorio y video (según corresponda). Ejemplo de repositorio: https://github.com/Remigiohurtadoins/omnibot
+
+Se recomienda usar Google Colab con GPU habilitada en «Entorno de ejecución».
+
+Sustentar el proyecto en cada entrega y responder preguntas.
+
+ACTIVIDADES POR DESARROLLAR
+Título: Sistema inteligente de reconocimiento de productos en imágenes y video para retail e industria.
+El proyecto integrador de Visión por Computador (periodo académico 69, 2026-2027) se desarrolla de forma incremental durante todo el periodo, en equipos de 2 a 3 estudiantes. Cada equipo elige un contexto (supermercado, ferretería, farmacia, bodega o línea de producción) y construye un dataset propio de al menos 10 clases de productos, que complementa con bases públicas. Su valoración de 40 puntos reemplaza a los exámenes: 20 puntos en la Entrega 1 (primer interciclo) y 20 puntos en la Entrega 2 (segundo interciclo).
+ENTREGA 1 – Primer interciclo (20 puntos)
+Fase 1: Planteamiento y adquisición de imágenes (Unidad 1)
+1.1Contexto: seleccionar el escenario (supermercado, ferretería, farmacia, bodega o línea de producción) y describir el problema, los actores, requisitos y restricciones.
+1.2Dataset público: descargar y preparar SKU-110K u otra base de productos (ver “Datasets y recursos”).
+1.3Dataset propio: capturar imágenes y video de estantes (mínimo 10 clases de productos) registrando las condiciones de captura.
+1.4Representación: analizar resolución, profundidad de color, canales e histogramas; comparar escala de grises, RGB y HSV para separar productos.
+Fase 2: Preprocesamiento y segmentación clásica (Unidad 2)
+2.1Anotación y limpieza: verificar cajas delimitadoras o máscaras y eliminar imágenes borrosas o con errores severos.
+2.2Preprocesamiento: normalización y ecualización de histograma, reducción de ruido (media, mediana, Gaussiano).
+2.3Data augmentation: cambios de iluminación, rotación y escalado moderado, oclusión parcial y desenfoque suave.
+2.4División del dataset: entrenamiento, validación y prueba (70 % / 15 % / 15 %).
+2.5Segmentación clásica: umbralización, operaciones morfológicas, detección de bordes (Canny) y contornos para recortar productos; evaluar contra las anotaciones.
+Entregables de la Entrega 1:
+Cuadernos de Jupyter documentados (formato .ipynb y .html) de las fases 1 y 2.
+Dataset (enlace) con su descripción: fuentes, clases, anotaciones y división.
+Informe técnico de avance y presentación breve ante el docente.
+ENTREGA 2 – Segundo interciclo (20 puntos)
+Fase 3: Características y reconocimiento clásico (Unidad 3)
+3.1Extraer descriptores globales (momentos de Hu, Zernike, HOG) y locales (SIFT, LBP) de los recortes de productos.
+3.2Entrenar clasificadores (SVM, Random Forest) y reportar exactitud, precisión, recall y matriz de confusión.
+3.3Emparejar productos contra un catálogo de referencia mediante puntos clave SIFT.
+Fase 4: Descriptores avanzados y aprendizaje profundo (Unidad 4)
+4.1Aplicar Template Matching para localizar productos o logos y Hough para detectar líneas de estantería.
+4.2Realizar fine-tuning de YOLOv8-seg y/o Mask R-CNN con el dataset combinado (público + propio).
+4.3Monitorear mAP en validación, Dice de las máscaras y velocidad de inferencia; aplicar el modelo en video.
+4.4Exportar el modelo a un formato optimizado para servidor (ONNX o TorchScript).
+Fase 5: Integración y análisis (Unidad 4)
+5.1Para cada producto detectado: extraer embeddings o descriptores y aplicar OCR a la región para intentar leer código, precio o fecha.
+5.2Consultar el backend (PostgreSQL o Firebase) con la clase, posición y código leído, y obtener nombre, precio, stock y fecha de vencimiento.
+5.3Consolidar una lista estructurada de productos (ejemplo a continuación) y marcar para revisión los productos con datos incompletos.
+5.4Comparar el enfoque clásico con el de aprendizaje profundo y reflexionar sobre limitaciones, mejoras, privacidad e impacto en el negocio.
+
+[
+  { "codigo": "12345", "nombre": "Leche 1L", "precio": 1.50, "stock": 12,
+    "fecha_vencimiento": "2026-12-01", "estado": "completo" },
+  { "codigo": null, "nombre": "Martillo 16 oz", "precio": 8.90, "stock": 4,
+    "fecha_vencimiento": null, "estado": "revisar_ocr" }
+]
+Entregables de la Entrega 2:
+Cuadernos de Jupyter documentados (formato .ipynb y .html) de las fases 3, 4 y 5.
+Modelos entrenados y exportados, y código del servicio de integración (repositorio Git).
+Video de demostración del sistema, informe técnico final y defensa del proyecto.
+Notas clave:
+El OCR es un apoyo secundario para confirmar el producto; el foco es el reconocimiento por imagen.
+El sistema debe ser robusto ante fallos parciales de OCR o etiquetas dañadas.
+El procesamiento pesado (entrenamiento e inferencia) se realiza en servidor con GPU.
+Datasets y recursos:
+SKU-110K: detección de productos en estantes densamente poblados. https://github.com/eg4000/SKU110K_CVPR19
+SKU-110K (anotaciones): anotaciones listas para usar y visualización. https://www.kaggle.com/datasets/thedatasith/sku110k-annotations
+Grocery Store Dataset: clasificación de productos de supermercado. https://github.com/marcusklasson/GroceryStoreDataset
+CIFAR-10 / CIFAR-100: experimentos iniciales de clasificación y descriptores. https://www.cs.toronto.edu/~kriz/cifar.html
+OpenCV: preprocesamiento, segmentación y descriptores clásicos. https://docs.opencv.org
+Ultralytics YOLO: detección y segmentación con aprendizaje profundo. https://docs.ultralytics.com
+EasyOCR: lectura de códigos, precios y fechas. https://github.com/JaidedAI/EasyOCR
+Google Colab: entorno de ejecución con GPU. https://colab.research.google.com
+Rúbricas de calificación:
+Cada entrega se califica sobre 20 puntos. Los niveles de desempeño siguen la escala de las rúbricas de resultados del estudiante (SO) de la carrera: Insatisfactorio (0 % del puntaje del criterio), En desarrollo (40 %), Alcanza expectativa (70 %) y Excede expectativa (100 %). Entre corchetes se indica el componente SO al que aporta cada criterio.
+Rúbrica de la Entrega 1 – Primer interciclo (20 puntos)
+Criterio
+Insatisfactorio (0 %)
+En desarrollo (40 %)
+Alcanza expectativa (70 %)
+Excede expectativa (100 %)
+Planteamiento del problema, requisitos y restricciones
+(3 pts)
+[SO1: 1.1.1, 1.1.2, 1.1.3]
+No describe el contexto ni los requisitos; el problema se plantea de forma genérica. (0)
+Describe el contexto de forma general e identifica algunos requisitos, sin restricciones ni actores afectados. (1.2)
+Analiza el contexto, identifica requisitos funcionales y no funcionales, restricciones (iluminación, cámara, tiempo de respuesta) y actores involucrados. (2.1)
+Además, prioriza los requisitos con criterios justificados, analiza causas y consecuencias del problema y define métricas verificables de éxito. (3)
+Construcción y análisis del dataset
+(4 pts)
+[SO2: 2.3.1]
+No carga ningún dataset o lo carga incorrectamente. (0)
+Carga un solo dataset sin análisis ni visualización. (1.6)
+Integra el dataset público y el propio, visualiza ejemplos y verifica las anotaciones. (2.8)
+Además, describe la distribución de clases, resoluciones y condiciones de captura, y justifica las decisiones de limpieza. (4)
+Representación de la imagen y espacios de color
+(3 pts)
+[SO6: 6.1]
+No analiza la representación de las imágenes. (0)
+Convierte entre espacios de color sin analizar los resultados. (1.2)
+Analiza resolución, profundidad de color, canales e histogramas, y aplica conversiones a gris, RGB y HSV pertinentes. (2.1)
+Además, justifica qué espacio de color favorece la separación de productos en su contexto y lo evidencia con comparaciones. (3)
+Preprocesamiento y data augmentation
+(4 pts)
+[SO2: 2.3.3]
+No aplica preprocesamiento ni data augmentation. (0)
+Aplica técnicas aisladas sin justificarlas. (1.6)
+Aplica ecualización, reducción de ruido y augmentation (iluminación, rotación, escala, oclusión, desenfoque) y divide el dataset 70/15/15. (2.8)
+Además, compara alternativas (media, mediana, Gaussiano; ecualización global vs. adaptativa) con evidencia y construye un pipeline reproducible. (4)
+Segmentación clásica de productos
+(4 pts)
+[SO2: 2.4.2]
+No obtiene regiones de productos. (0)
+Aplica umbralización o bordes con resultados incorrectos o sin evaluar. (1.6)
+Combina umbralización, morfología, bordes y contornos para recortar productos con resultados aceptables. (2.8)
+Además, evalúa la segmentación contra las anotaciones (IoU o Dice), analiza fallos (oclusión, reflejos) y propone mejoras. (4)
+Documentación y comunicación
+(2 pts)
+[SO3: 3.3.1, 3.3.2]
+Cuadernos sin documentar, sin informe o no presenta. (0)
+Documentación incompleta e informe desorganizado. (0.8)
+Cuadernos documentados (.ipynb y .html) e informe técnico estructurado con resultados. (1.4)
+Además, usa lenguaje técnico preciso, figuras y tablas claras, referencias, y realiza una presentación clara y coherente. (2)
+TOTAL
+20 puntos
+
+Rúbrica de la Entrega 2 – Segundo interciclo (20 puntos)
+Criterio
+Insatisfactorio (0 %)
+En desarrollo (40 %)
+Alcanza expectativa (70 %)
+Excede expectativa (100 %)
+Extracción de características y reconocimiento clásico
+(4 pts)
+[SO6: 6.1; SO1: 1.3.3]
+No extrae descriptores o no entrena clasificadores. (0)
+Extrae un solo tipo de descriptor y entrena un clasificador sin evaluación adecuada. (1.6)
+Extrae descriptores globales y locales (Hu, HOG, LBP, SIFT), entrena SVM o Random Forest y reporta exactitud, precisión, recall y matriz de confusión. (2.8)
+Además, compara descriptores y clasificadores, analiza ventajas y desventajas y justifica la mejor combinación para su contexto. (4)
+Descriptores en el dominio del espacio y la frecuencia
+(2 pts)
+[SO6: 6.1]
+No aplica Template Matching ni Hough. (0)
+Aplica Template Matching o Hough sin relacionarlo con el problema. (0.8)
+Aplica Template Matching para detectar productos o logos y Hough para detectar líneas de estantería, con resultados visualizados. (1.4)
+Además, los usa como línea base o apoyo (ubicación por estante) y analiza sus limitaciones ante escala, rotación y oclusión. (2)
+Detección y segmentación con aprendizaje profundo
+(5 pts)
+[SO2: 2.3.1, 2.4.2]
+No entrena ningún modelo o el entrenamiento es incorrecto. (0)
+Entrena un modelo básico con errores o sin métricas. (2)
+Realiza fine-tuning de un modelo preentrenado (YOLOv8-seg o Mask R-CNN) con el dataset combinado y reporta mAP y Dice. (3.5)
+Además, compara dos modelos o configuraciones, alcanza Dice ≥ 0.7 (u objetivo justificado), mide la velocidad de inferencia y exporta el modelo. (5)
+Aplicación en video
+(2 pts)
+[SO2: 2.4.2]
+No procesa video. (0)
+Procesa video con fallos frecuentes o sin medir desempeño. (0.8)
+Detecta y segmenta productos en video y reporta FPS. (1.4)
+Además, optimiza el procesamiento (resolución, salto de frames, seguimiento) y analiza el compromiso entre precisión y velocidad. (2)
+Integración: OCR, backend y lista de productos
+(3 pts)
+[SO2: 2.2.1]
+No integra los resultados con un backend. (0)
+Realiza una consulta mínima; la lista es parcial o con errores. (1.2)
+Aplica OCR de apoyo, consulta el backend e integra código, nombre, precio y stock en una lista estructurada. (2.1)
+Además, valida cada producto, marca los casos con datos faltantes u OCR fallido y documenta la arquitectura de la solución. (3)
+Análisis crítico, ética y comunicación
+(4 pts)
+[SO2: 2.5.1; SO4: 4.1.1; SO3: 3.3.1]
+No analiza resultados ni presenta el proyecto. (0)
+Describe resultados sin reflexión; informe incompleto. (1.6)
+Compara el enfoque clásico con el de aprendizaje profundo mediante métricas, identifica limitaciones y presenta un informe estructurado con defensa clara. (2.8)
+Además, propone mejoras fundamentadas y analiza la privacidad de las personas captadas, las implicaciones éticas y el impacto en el negocio. (4)
+TOTAL
+20 puntos
+
+RESULTADO(S) OBTENIDO(S):
+- Dataset propio de productos, combinado con una base pública, anotado y documentado.
+- Pipeline de preprocesamiento y segmentación clásica de productos.
+- Modelo clásico de reconocimiento (descriptores + SVM/Random Forest) con métricas comparativas.
+- Modelo de detección y segmentación con aprendizaje profundo, exportado y demostrado en video.
+- Sistema integrado (OCR de apoyo + backend) que genera una lista estructurada de productos.
+
+RESULTADO(S) DE APRENDIZAJE:
+Selecciona y desarrolla métodos de visión por computador para resolver problemas en distintos ámbitos y presenta sus resultados de manera adecuada.
+CONCLUSIONES:
+Los estudiantes comprenden la utilidad de la visión por computador, combinando técnicas clásicas y aprendizaje profundo, para resolver problemas reales de retail e industria.
+RECOMENDACIONES:
+Revisar la información proporcionada por el docente previo al desarrollo del proyecto.
+Haber asistido a las sesiones de clase.
+Conformar los equipos y elegir el contexto del proyecto desde la primera semana.
+Capturar imágenes y video propios con anticipación, con autorización del establecimiento y evitando registrar rostros o datos personales.
+Versionar código y datos con Git y documentar cada práctica, ya que las prácticas de cada unidad son insumos del proyecto.
+Planificar los tiempos de entrenamiento en Google Colab con GPU y trabajar primero con subconjuntos reducidos del dataset.
+Consultar con el docente las dudas que puedan surgir al momento de realizar el proyecto.
+
+
+Docente: Ing. Remigio Hurtado
+
+
+Firma: ______________________________
+
