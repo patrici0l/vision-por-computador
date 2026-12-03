@@ -1,0 +1,15 @@
+id,clase,particion,ruta_imagen,ruta_mascara,bbox_x,bbox_y,bbox_w,bbox_h,area_mascara_pct,metodo_anotacion,verificada
+aceite_oro_individual_03,aceite_oro,test,data/propio/imagenes/aceite_oro/aceite_oro_individual_03.jpg,data/anotaciones/mascaras/aceite_oro_individual_03_mask.png,450,210,331,1131,15.6,poligono_manual_rescatado_git,si
+aceite_oro_web_03,aceite_oro,test,data/propio/imagenes/aceite_oro/aceite_oro_web_03.jpg,data/anotaciones/mascaras/aceite_oro_web_03_mask.png,174,49,98,349,14.42,catalogo_fondo_uniforme_floodfill,si
+chocapic_estante_02,chocapic,test,data/propio/imagenes/chocapic/chocapic_estante_02.jpg,data/anotaciones/mascaras/chocapic_estante_02_mask.png,1173,524,1846,2904,24.79,poligono_manual_escena,si
+chocapic_estante_03,chocapic,test,data/propio/imagenes/chocapic/chocapic_estante_03.jpg,data/anotaciones/mascaras/chocapic_estante_03_mask.png,853,1484,1422,1831,20.44,poligono_manual_escena,si
+chocapic_web_03,chocapic,test,data/propio/imagenes/chocapic/chocapic_web_03.jpg,data/anotaciones/mascaras/chocapic_web_03_mask.png,103,34,240,381,45.72,catalogo_fondo_uniforme_floodfill,si
+galleta_amor_estante_01,galleta_amor,test,data/propio/imagenes/galleta_amor/galleta_amor_estante_01.jpg,data/anotaciones/mascaras/galleta_amor_estante_01_mask.png,348,706,1966,3166,37.93,poligono_manual_escena,si
+galleta_amor_web_04,galleta_amor,test,data/propio/imagenes/galleta_amor/galleta_amor_web_04.jpg,data/anotaciones/mascaras/galleta_amor_web_04_mask.png,22,13,455,245,78.24,catalogo_fondo_uniforme_floodfill,si
+aceite_oro_despensa_01,aceite_oro,val,data/propio/imagenes/aceite_oro/aceite_oro_despensa_01.jpg,data/anotaciones/mascaras/aceite_oro_despensa_01_mask.png,766,514,2602,2360,34.01,poligono_manual_escena,si
+aceite_oro_individual_01,aceite_oro,val,data/propio/imagenes/aceite_oro/aceite_oro_individual_01.jpg,data/anotaciones/mascaras/aceite_oro_individual_01_mask.png,398,210,285,1081,13.22,poligono_manual_rescatado_git,si
+aceite_oro_web_02,aceite_oro,val,data/propio/imagenes/aceite_oro/aceite_oro_web_02.jpg,data/anotaciones/mascaras/aceite_oro_web_02_mask.png,170,31,107,385,16.77,catalogo_fondo_uniforme_floodfill,si
+chocapic_estante_04,chocapic,val,data/propio/imagenes/chocapic/chocapic_estante_04.jpg,data/anotaciones/mascaras/chocapic_estante_04_mask.png,584,847,1791,2319,33.66,poligono_manual_escena,si
+chocapic_web_02,chocapic,val,data/propio/imagenes/chocapic/chocapic_web_02.jpg,data/anotaciones/mascaras/chocapic_web_02_mask.png,16,22,321,457,82.88,catalogo_fondo_uniforme_floodfill,si
+galleta_amor_estante_06,galleta_amor,val,data/propio/imagenes/galleta_amor/galleta_amor_estante_06.jpg,data/anotaciones/mascaras/galleta_amor_estante_06_mask.png,988,635,2553,1731,17.9,poligono_manual_escena,si
+galleta_amor_web_01,galleta_amor,val,data/propio/imagenes/galleta_amor/galleta_amor_web_01.jpg,data/anotaciones/mascaras/galleta_amor_web_01_mask.png,0,96,447,254,48.31,catalogo_fondo_uniforme_floodfill,si
