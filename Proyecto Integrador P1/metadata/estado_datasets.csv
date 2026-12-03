@@ -1,4 +1,4 @@
-﻿dataset,rol,estado,anotaciones,observaciones
-Propio,Estantes y productos objetivo,En curso,Sin cajas ni máscaras,50 fotografías individuales en 10 clases de productos y 71 escenas multiclase; 121 JPEG de trabajo en data/propio/imagenes y 71 fuentes HEIC en data/propio/fuentes_heic; split 85/18/18 en metadata/split_fase0.csv.
-Grocery Store Dataset,Público para clasificación de productos,Disponible en data/publico/GroceryStoreDataset/dataset,Etiquetas finas (81 clases) y gruesas (43 grupos),5421 imágenes en particiones originales train/val/test verificadas en resultados/entrega1/inventario_publico.csv.
-MVTec D2S,Público opcional para segmentación,Por solicitar,Máscaras por píxel,Solicita completar formulario en MVTec; revisar particiones descargadas y licencia CC BY-NC-SA 4.0
+dataset,rol,estado,anotaciones,observaciones
+Propio (3 clases foco),"Productos y estantes objetivo (aceite_oro, chocapic, galleta_amor)",Limpio y listo para Fase 0 / Entrega 1,Pendientes (crear mascaras/poligonos y bboxes desde cero),"48 imagenes limpias (17 aceite_oro, 16 chocapic, 15 galleta_amor) integrando capturas propias + web descargada, mas 2 videos .mov (chocapic y galleta_amor)."
+Grocery Store Dataset,Dataset publico principal de la guia de practica,Disponible en data/publico/GroceryStoreDataset/dataset,Etiquetas finas (81 clases) y gruesas (43 grupos) en train/val/test,5421 imagenes organizadas en train/val/test (5747 archivos totales en el repositorio del dataset).
+SKU-110K,Dataset publico opcional de la guia (deteccion en estantes densos),No descargado (referencia de la guia para Fase 4),Bounding boxes en estantes densamente poblados,Evaluar su incorporacion opcional en Entrega 2 / Fase 4 para preentrenamiento o validacion en estantes.

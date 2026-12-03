@@ -1,0 +1,9 @@
+archivo_original,accion,motivo,destino
+data/Imagenes_actualizado/Chocapic/images3.jpg,eliminado,Duplicado exacto (mismo SHA-256) que Chocapic/images.jpg,ninguno
+data/Imagenes_actualizado/Chocapic/escena_abarrotes_cereales_05.jpg,eliminado,"Imagen mal clasificada: no contiene Chocapic (muestra Crokitos, Flaps, Frosted Flakes, Mamma Quinoa y Cocoa Pebbles)",ninguno
+data/Imagenes_actualizado/Chocapic/escena_abarrotes_cereales_09.jpg,eliminado,"Cuasi-duplicado de rafaga (1 s despues de escena_abarrotes_cereales_08.jpg, dHash=4, encuadre casi identico)",ninguno
+data/Imagenes_actualizado/Chocapic/IMG_5048.jpeg,eliminado,"Cuasi-duplicado de rafaga (2 s despues de IMG_5047.jpeg, dHash=4, encuadre casi identico)",ninguno
+data/Imagenes_actualizado/LecheCondensada/IMG_5039.mov,reubicado,Video mal clasificado en LecheCondensada; muestra gondola completa de Galleta Amor,data/propio/videos/galleta_amor/galleta_amor_video_01.mov
+data/Imagenes_actualizado/LecheCondensada/ (12 imagenes),eliminado,"Clase fuera del alcance foco de 3 productos (aceite_oro, chocapic, galleta_amor) al reiniciar desde cero",ninguno
+"data/propio/ (112 imagenes y 71 HEIC previos), data/anotaciones/fase0/, notebooks/, entrega1/, resultados/, scripts/, SPIKE_DISENO.md",eliminado,Reinicio limpio desde cero centrado en 3 clases foco (respaldado en historial Git),ninguno
+data/publico/MVTec_D2S/,eliminado,Dataset no contemplado en la guia de practica (se conserva unicamente GroceryStoreDataset de la guia),ninguno

@@ -1,7 +1,6 @@
 # Datasets públicos descargados (excluidos de Git por tamaño)
 data/publico/GroceryStoreDataset/
-data/publico/MVTec_D2S/**
-!data/publico/MVTec_D2S/.gitkeep
+data/publico/SKU-110K/
 # Salidas generadas
 resultados/**
 !resultados/figuras/.gitkeep

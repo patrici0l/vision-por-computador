@@ -1,0 +1,3 @@
+id,clase,archivo,ruta_relativa,archivo_original,dispositivo,fecha_hora,ancho_px,alto_px,fps,frames,duracion_s,tamano_kb,observaciones
+chocapic_video_01,chocapic,chocapic_video_01.mov,data/propio/videos/chocapic/chocapic_video_01.mov,data/Imagenes_actualizado/Chocapic/IMG_5049.mov,Apple iPhone 14 Pro Max,2026-11-30T10:17:27-0500,1080,1920,30.0,128,4.27,8322.6,Paneo vertical de estante de cereales incluyendo Chocapic.
+galleta_amor_video_01,galleta_amor,galleta_amor_video_01.mov,data/propio/videos/galleta_amor/galleta_amor_video_01.mov,data/Imagenes_actualizado/LecheCondensada/IMG_5039.mov,Apple iPhone 14 Pro Max,2026-11-30T10:16:27-0500,1080,1920,30.0,212,7.07,13608.5,Rescatado de carpeta LecheCondensada; paneo de gondola de Galleta Amor.
