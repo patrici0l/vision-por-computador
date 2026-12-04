@@ -3,8 +3,7 @@ data/publico/GroceryStoreDataset/
 data/publico/SKU-110K/
 # Salidas generadas
 resultados/**
-!resultados/figuras/.gitkeep
 __pycache__/
 *.py[cod]
 # Scripts auxiliares locales de generación (no subir al repositorio)
-scripts/generar_*.py
+/scripts/
