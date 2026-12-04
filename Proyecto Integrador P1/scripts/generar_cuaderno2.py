@@ -31,46 +31,24 @@ def build_cells() -> list[dict]:
     # CARATULA (mismo estilo exacto del Cuaderno 1)
     # ------------------------------------------------------------------
     cells.append(md_cell("""
-<div style="border: 2px solid #1b365d; border-radius: 10px; padding: 24px 28px; background: linear-gradient(135deg, #f8fafc 0%, #eef4fb 100%);">
-  <p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; color: #1b365d; font-weight: 700; text-transform: uppercase;">
-    Universidad Politécnica Salesiana — Carrera de Computación
+<div style="border-left: 5px solid #1b365d; border-radius: 8px; padding: 22px 26px; background: #f8fafc; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+  <p style="margin: 0; font-size: 12px; letter-spacing: 1.4px; color: #1b365d; font-weight: 700; text-transform: uppercase;">
+    Universidad Politécnica Salesiana · Carrera de Computación
   </p>
-  <h1 style="margin: 8px 0 6px 0; color: #0f2744; font-size: 25px;">
+  <h1 style="margin: 8px 0 4px 0; color: #0f2744; font-size: 23px; line-height: 1.25;">
     Proyecto Integrador — Sistema Inteligente de Reconocimiento de Productos en Retail
   </h1>
-  <h2 style="margin: 0 0 16px 0; color: #2b547e; font-size: 17px; font-weight: 600;">
+  <p style="margin: 0 0 14px 0; color: #2b547e; font-size: 15.5px; font-weight: 600;">
     Cuaderno 2 · Fase 2: Preprocesamiento y Segmentación Clásica (Entrega 1)
-  </h2>
-  <table style="width: 100%; border-collapse: collapse; font-size: 14px; background: #ffffff;">
-    <tbody>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec; width: 28%;"><strong>Materia</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Visión por Computador</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Periodo Académico</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">69 (2026–2027)</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Docente</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Ing. Remigio Hurtado</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Integrantes</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Patricio Lucero · Bryam Mejía · Fernando Mejía · Erick Salinas</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Productos foco</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Chocapic · Aceite Palma de Oro · Galleta Amor</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Enfoque técnico</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Visión clásica reproducible con OpenCV (sin aprendizaje profundo)</td>
-      </tr>
-    </tbody>
-  </table>
-  <p style="margin: 12px 0 0 0; font-size: 12.5px; color: #475569;">
-    <em>Nota: Las tablas completas de anotaciones, comparativas numéricas de ecualización/filtros, matrices del split y métricas Dice/IoU por imagen se documentan en <a href="README.md"><code>notebooks/README.md</code></a>.</em>
+  </p>
+  <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0 14px 0;">
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Materia:</strong> Visión por Computador &nbsp;|&nbsp; <strong>Periodo Académico:</strong> 69 (2026–2027)</p>
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Docente:</strong> Ing. Remigio Hurtado</p>
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Integrantes:</strong> Patricio Lucero · Bryam Mejía · Fernando Mejía · Erick Salinas</p>
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Productos foco:</strong> Chocapic · Aceite Palma de Oro · Galleta Amor</p>
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Enfoque técnico:</strong> Visión clásica reproducible con OpenCV (sin aprendizaje profundo)</p>
+  <p style="margin: 12px 0 0 0; font-size: 12px; color: #64748b;">
+    <em>Nota: Las tablas extensas de anotaciones, comparativas numéricas de ecualización/filtros, matrices del split y métricas Dice/IoU por imagen se documentan en <a href="README.md"><code>notebooks/README.md</code></a>.</em>
   </p>
 </div>
 """))
@@ -712,12 +690,14 @@ plt.show()
     # ------------------------------------------------------------------
     cells.append(md_cell("""
 ---
-## 2.6 Síntesis de la Fase 2 (Cierre de Entrega 1)
+## 2.6 Conclusiones de la Fase 2 (Cierre de Entrega 1)
 
-* **Calidad y anotaciones:** `14` máscaras binarias verificadas (`7 val + 7 test`) conservando las tomas subexpuestas como casos de mejora por contraste adaptativo.
-* **Preprocesamiento reproducible:** `Letterbox 384×384` + `CLAHE en V (HSV)` + `Gaussiano 3×3` + normalización `[0, 1]`, con tiempos registrados en `resultados/fase2_tiempos_preprocesamiento.csv`.
-* **Split y Augmentation sin fuga:** División previa `70/15/15` (`34 / 7 / 7`) y expansión `6×` exclusiva en `train` (`34 → 204` muestras).
-* **Segmentación clásica evaluada:** Recortes exportados en `resultados/recortes/` y métricas por imagen en `resultados/fase2_metricas_segmentacion.csv`. *(Tablas completas en [notebooks/README.md](README.md).)*
+* **Calidad y anotaciones verificadas:** Se consolidaron `14` máscaras binarias (`7 val + 7 test`) y sus cajas delimitadoras sin archivos corruptos, conservando las tomas subexpuestas (`luma < 40/255`) tras comprobar que no presentan desenfoque severo sino baja luz recuperable.
+* **Preprocesamiento reproducible:** El flujo `Letterbox 384×384` (padding reflectante) → `CLAHE en V (HSV, clip=2.0)` → `Gaussiano 3×3 (σ=0.8)` → normalización `[0, 1]` mejora la entropía en baja luz (`5.81 → 6.67` bits) evitando sobre-saturación y preserva mejor los bordes de etiquetas frente a ruido térmico (`PSNR=26.12 dB`, `SSIM=0.882`), con tiempos registrados en `resultados/fase2_tiempos_preprocesamiento.csv`.
+* **División `70/15/15` y Augmentation sin fuga:** La partición estratificada previa (`34 train / 7 val / 7 test`) separando sesiones (`Coral` vs. `Supermaxi`) permitió expandir `6×` el entrenamiento (`34 → 204` muestras con `5` transformaciones moderadas) manteniendo `val` y `test` limpios.
+* **Segmentación clásica evaluada (`Dice / IoU`):** El pipeline optimizado (`Lab/HSV + morfología elíptica + Canny`) supera al baseline en escala de grises en validación (`Dice 0.6641 vs. 0.5454`, `IoU 0.5704 vs. 0.4846`) y en prueba (`Dice 0.6784 vs. 0.6660`, `IoU 0.5771 vs. 0.5615`), exportando los `14` recortes ROI en `resultados/recortes/` y las métricas en `resultados/fase2_metricas_segmentacion.csv`. *(Tablas completas en [notebooks/README.md](README.md).)*
+
+> **Conclusión general (Fase 2 / Entrega 1):** La Entrega 1 cierra con un pipeline clásico 100 % reproducible en OpenCV que resuelve la heterogeneidad de resolución e iluminación del dataset propio y logra recortes de alta precisión en productos aislados (`Dice 0.95–0.99`), dejando cuantificadas las limitaciones en góndolas densas (`Dice 0.34–0.57`) como punto de partida para la extracción de descriptores y reconocimiento en la segunda mitad del proyecto.
 """))
 
     return cells

@@ -52,46 +52,24 @@ def build_cells() -> list[dict]:
     # CARATULA
     # ------------------------------------------------------------------
     cells.append(md_cell("""
-<div style="border: 2px solid #1b365d; border-radius: 10px; padding: 24px 28px; background: linear-gradient(135deg, #f8fafc 0%, #eef4fb 100%);">
-  <p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; color: #1b365d; font-weight: 700; text-transform: uppercase;">
-    Universidad Politécnica Salesiana — Carrera de Computación
+<div style="border-left: 5px solid #1b365d; border-radius: 8px; padding: 22px 26px; background: #f8fafc; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+  <p style="margin: 0; font-size: 12px; letter-spacing: 1.4px; color: #1b365d; font-weight: 700; text-transform: uppercase;">
+    Universidad Politécnica Salesiana · Carrera de Computación
   </p>
-  <h1 style="margin: 8px 0 6px 0; color: #0f2744; font-size: 25px;">
+  <h1 style="margin: 8px 0 4px 0; color: #0f2744; font-size: 23px; line-height: 1.25;">
     Proyecto Integrador — Sistema Inteligente de Reconocimiento de Productos en Retail
   </h1>
-  <h2 style="margin: 0 0 16px 0; color: #2b547e; font-size: 17px; font-weight: 600;">
+  <p style="margin: 0 0 14px 0; color: #2b547e; font-size: 15.5px; font-weight: 600;">
     Cuaderno 1 · Fase 1: Planteamiento y Adquisición de Imágenes (Entrega 1)
-  </h2>
-  <table style="width: 100%; border-collapse: collapse; font-size: 14px; background: #ffffff;">
-    <tbody>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec; width: 28%;"><strong>Materia</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Visión por Computador</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Periodo Académico</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">69 (2026–2027)</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Docente</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Ing. Remigio Hurtado</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Integrantes</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Patricio Lucero · Bryam Mejía · Fernando Mejía · Erick Salinas</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Productos foco</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Chocapic · Aceite Palma de Oro · Galleta Amor</td>
-      </tr>
-      <tr>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;"><strong>Dataset público</strong></td>
-        <td style="padding: 7px 12px; border: 1px solid #d5dfec;">Grocery Store Dataset (complemento opcional en Fase 4: SKU-110K)</td>
-      </tr>
-    </tbody>
-  </table>
-  <p style="margin: 12px 0 0 0; font-size: 12.5px; color: #475569;">
-    <em>Nota: Las tablas completas de inventario por imagen, auditoría de limpieza y matrices detalladas se documentan en <a href="README.md"><code>notebooks/README.md</code></a>.</em>
+  </p>
+  <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0 14px 0;">
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Materia:</strong> Visión por Computador &nbsp;|&nbsp; <strong>Periodo Académico:</strong> 69 (2026–2027)</p>
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Docente:</strong> Ing. Remigio Hurtado</p>
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Integrantes:</strong> Patricio Lucero · Bryam Mejía · Fernando Mejía · Erick Salinas</p>
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Productos foco:</strong> Chocapic · Aceite Palma de Oro · Galleta Amor</p>
+  <p style="margin: 4px 0; font-size: 13.5px; color: #1e293b;"><strong>Dataset público:</strong> Grocery Store Dataset (referencia opcional en Fase 4: SKU-110K)</p>
+  <p style="margin: 12px 0 0 0; font-size: 12px; color: #64748b;">
+    <em>Nota: Las tablas extensas de inventario, auditoría y métricas detalladas se documentan en <a href="README.md"><code>notebooks/README.md</code></a>.</em>
   </p>
 </div>
 """))
@@ -550,12 +528,14 @@ plt.show()
     # ------------------------------------------------------------------
     cells.append(md_cell("""
 ---
-## 1.5 Síntesis de la Fase 1 y transición a la Fase 2
+## 1.5 Conclusiones de la Fase 1 y transición a la Fase 2
 
 * **Base de datos consolidada:** Dataset público **Grocery Store Dataset** (`5.421` imágenes) integrado con el dataset propio limpio (`48` imágenes únicas, `0` duplicados SHA-256, `2` videos `.mov`).
 * **Estrategia técnica definida:** Estandarización espacial con preservación de aspecto (*letterbox/padding*), mejora de contraste adaptativa (**CLAHE** sobre el canal `V` de HSV) para tomas subexpuestas y representación **HSV + Grises** para segmentación clásica.
 * **Próximos pasos (Fase 2):** Completar capturas brecha (`aceite_oro` en estante/video y fotos individuales de `chocapic` y `galleta_amor`), anotar máscaras, generar el split `70/15/15` agrupado por sesión, evaluar filtros/augmentation y medir segmentación clásica con **Dice** e **IoU**.
 * **Documentación ampliada:** Las tablas completas por producto, auditoría de limpieza y especificaciones detalladas se encuentran en [notebooks/README.md](README.md).
+
+> **Conclusión general (Fase 1):** La Fase 1 deja consolidado un conjunto propio limpio y trazable para los tres productos foco junto con el dataset público **Grocery Store Dataset**, estableciendo a **HSV** y a la estandarización espacial con preservación de aspecto como base técnica para el preprocesamiento y la segmentación clásica de la Fase 2.
 """))
 
     return cells
