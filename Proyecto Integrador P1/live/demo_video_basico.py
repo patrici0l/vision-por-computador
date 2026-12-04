@@ -1,9 +1,9 @@
-"""Demo en vivo basico (Unidad 1 y Unidad 2) sobre los videos .mov del proyecto.
+"""Demo en vivo
 
 Controles en vivo:
     1       -> chocapic_video_01.mov
     2       -> galleta_amor_video_01.mov
-    Espacio -> pausar / continuar
+    9       -> reproducir / pausar (cada video comienza en pausa)
     Q / Esc -> salir
 
 Ejecucion:
@@ -20,14 +20,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 VIDEOS = {
     "1": {
-        "nombre": "Chocapic (chocapic_video_01.mov)",
+        "nombre": "Chocapic",
         "ruta": ROOT / "data/propio/videos/chocapic/chocapic_video_01.mov",
         # Rojo/marron en HSV (dos bandas por cierre circular del matiz H en 0..179)
         "rango_1": ((0, 95, 55), (15, 255, 255)),
         "rango_2": ((160, 95, 55), (179, 255, 255)),
     },
     "2": {
-        "nombre": "Galleta Amor (galleta_amor_video_01.mov)",
+        "nombre": "Galleta Amor",
         "ruta": ROOT / "data/propio/videos/galleta_amor/galleta_amor_video_01.mov",
         # Rojo/fucsia en HSV
         "rango_1": ((0, 95, 60), (12, 255, 255)),
@@ -102,34 +102,32 @@ def ejecutar_vivo() -> None:
     cap = cv2.VideoCapture(str(VIDEOS[clave]["ruta"]))
     assert cap.isOpened(), f"No se pudo abrir {VIDEOS[clave]['ruta']}"
 
-    pausado = False
-    ultimo_frame = None
-    ventana = "Demo en Vivo (Basico U1-U2) - Proyecto Integrador"
+    pausado = True
+    vista = None
+    ventana = "Demo en vivo"
 
     while True:
-        if not pausado or ultimo_frame is None:
+        if not pausado or vista is None:
             ok, frame = cap.read()
             if not ok:
                 cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                 ok, frame = cap.read()
                 if not ok:
                     break
-            ultimo_frame = frame
-
-        vista, _ = procesar_frame(ultimo_frame, VIDEOS[clave])
+            vista, _ = procesar_frame(frame, VIDEOS[clave])
         cv2.imshow(ventana, vista)
 
         tecla = cv2.waitKey(30) & 0xFF
         if tecla in (ord("q"), ord("Q"), 27):
             break
-        if tecla == ord(" "):
+        if tecla == ord("9"):
             pausado = not pausado
         elif chr(tecla) in VIDEOS and chr(tecla) != clave:
             clave = chr(tecla)
             cap.release()
             cap = cv2.VideoCapture(str(VIDEOS[clave]["ruta"]))
-            pausado = False
-            ultimo_frame = None
+            pausado = True
+            vista = None
 
     cap.release()
     cv2.destroyAllWindows()
