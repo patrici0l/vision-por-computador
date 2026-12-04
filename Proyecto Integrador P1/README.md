@@ -22,7 +22,7 @@ Sistema inteligente de reconocimiento de productos en imágenes y video para ret
   - [notebooks/01_fase1_planteamiento_adquisicion.ipynb](notebooks/01_fase1_planteamiento_adquisicion.ipynb) → [entrega1/01_fase1_planteamiento_adquisicion.html](entrega1/01_fase1_planteamiento_adquisicion.html)
   - [notebooks/02_fase2_preprocesamiento_segmentacion.ipynb](notebooks/02_fase2_preprocesamiento_segmentacion.ipynb) → [entrega1/02_fase2_preprocesamiento_segmentacion.html](entrega1/02_fase2_preprocesamiento_segmentacion.html)
 - **Informe Técnico de Avance:**
-  - [Informe técnico en Word](entrega1/Informe_Tecnico_Entrega1.docx)
+  - [Informe técnico en Word](entrega1/Informe_Tecnico_Entrega1.docx) y [PDF](entrega1/Informe_Tecnico_Entrega1.pdf)
 - **Presentación:**
   - [entrega1/Presentacion.pptx](entrega1/Presentacion.pptx) y [entrega1/Presentacion.html](entrega1/Presentacion.html)
 
