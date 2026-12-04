@@ -10,3 +10,5 @@ images/
 .vscode/
 .env
 .env.*
+/Material Clases/
+/tmp/
