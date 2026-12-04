@@ -27,9 +27,8 @@ Sistema inteligente de reconocimiento de productos en imágenes y video para ret
   - [entrega1/Presentacion.pptx](entrega1/Presentacion.pptx) y [entrega1/Presentacion.html](entrega1/Presentacion.html)
 
 ## Estructura del Proyecto
-- [PLAN_DE_TRABAJO.md](PLAN_DE_TRABAJO.md): hoja de ruta completa para Entrega 1 y Entrega 2 alineada con la guía de práctica.
 - [notebooks/README.md](notebooks/README.md): documentación extendida con tablas completas de inventarios, métricas y comparativas numéricas.
 - `data/propio/`, `data/publico/`, `data/anotaciones/`: imágenes, videos, dataset público y máscaras binarias de referencia.
 - `metadata/`: inventarios (`inventario_propio.csv`, `inventario_videos.csv`), limpieza (`limpieza_registro.csv`), split (`split_fase2.csv`), anotaciones (`anotaciones_fase2.csv`), estado y protocolo (`protocolo_captura.md`).
-- `scripts/`: scripts reproducibles (`preparar_fase2.py`, `generar_cuaderno1.py`, `generar_cuaderno2.py`, `generar_presentacion.py`, `generar_informe.py`).
+- `scripts/`: script de preparación de datos (`preparar_fase2.py` para el split `70/15/15` y máscaras de referencia).
 - `resultados/`: figuras (`resultados/figuras/`), recortes ROI (`resultados/recortes/`) y métricas CSV (`fase2_tiempos_preprocesamiento.csv`, `fase2_metricas_segmentacion.csv`).

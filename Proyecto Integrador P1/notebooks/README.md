@@ -1,25 +1,25 @@
 # Documentación Detallada de Cuadernos — Proyecto Integrador (Entrega 1)
 
-Este directorio contiene los cuadernos ejecutables entregables del proyecto. Con el objetivo de mantener cada `.ipynb` y su exportación `.html` claros, concisos y centrados en lo solicitado por la guía de práctica (`tmp/guia.txt`), las **tablas extensas, inventarios imagen por imagen, matrices completas y notas técnicas en profundidad** se documentan aquí.
+Este directorio contiene los cuadernos ejecutables entregables del proyecto. Con el objetivo de mantener cada `.ipynb` y su exportación `.html` claros, concisos y centrados en lo solicitado por la guía de práctica oficial, las **tablas extensas, inventarios imagen por imagen, matrices completas y notas técnicas en profundidad** se documentan aquí.
 
 ---
 
-## Índice de Cuadernos y Regeneración
+## Índice de Cuadernos y Exportación
 
-| Cuaderno | Fase / Contenido | Exportación HTML | Script generador |
-|---|---|---|---|
-| [01_fase1_planteamiento_adquisicion.ipynb](01_fase1_planteamiento_adquisicion.ipynb) | **Fase 1:** Planteamiento del problema, dataset público, dataset propio y representación/espacios de color | [01_fase1_planteamiento_adquisicion.html](../entrega1/01_fase1_planteamiento_adquisicion.html) | [scripts/generar_cuaderno1.py](../scripts/generar_cuaderno1.py) |
-| [02_fase2_preprocesamiento_segmentacion.ipynb](02_fase2_preprocesamiento_segmentacion.ipynb) | **Fase 2:** Anotaciones, preprocesamiento, división 70/15/15, augmentation y segmentación clásica (`Dice`/`IoU`) | [02_fase2_preprocesamiento_segmentacion.html](../entrega1/02_fase2_preprocesamiento_segmentacion.html) | [scripts/generar_cuaderno2.py](../scripts/generar_cuaderno2.py) |
+| Cuaderno | Fase / Contenido | Exportación HTML |
+|---|---|---|
+| [01_fase1_planteamiento_adquisicion.ipynb](01_fase1_planteamiento_adquisicion.ipynb) | **Fase 1:** Planteamiento del problema, dataset público, dataset propio y representación/espacios de color | [01_fase1_planteamiento_adquisicion.html](../entrega1/01_fase1_planteamiento_adquisicion.html) |
+| [02_fase2_preprocesamiento_segmentacion.ipynb](02_fase2_preprocesamiento_segmentacion.ipynb) | **Fase 2:** Anotaciones, preprocesamiento, división 70/15/15, augmentation y segmentación clásica (`Dice`/`IoU`) | [02_fase2_preprocesamiento_segmentacion.html](../entrega1/02_fase2_preprocesamiento_segmentacion.html) |
 
-### Cómo regenerar y re-ejecutar los cuadernos
-Desde la raíz del repositorio (`c:\C_PROJECTS\VISION POR COMPUTADOR`):
+### Cómo ejecutar y exportar los cuadernos
+1. Abre los cuadernos `.ipynb` en VS Code, JupyterLab o Google Colab (seleccionando el entorno `.venv` del espacio de trabajo cuando se ejecuten en local).
+2. Ejecuta todas las celdas en orden para reproducir las salidas y métricas.
+3. Para exportar a HTML autocontenido en `entrega1/` desde la raíz del repositorio:
 
 ```powershell
-.\.venv\Scripts\python.exe "Proyecto Integrador P1/scripts/generar_cuaderno1.py"
-.\.venv\Scripts\python.exe "Proyecto Integrador P1/scripts/generar_cuaderno2.py"
+.\.venv\Scripts\jupyter.exe nbconvert --to html --output-dir "Proyecto Integrador P1/entrega1" "Proyecto Integrador P1/notebooks/01_fase1_planteamiento_adquisicion.ipynb"
+.\.venv\Scripts\jupyter.exe nbconvert --to html --output-dir "Proyecto Integrador P1/entrega1" "Proyecto Integrador P1/notebooks/02_fase2_preprocesamiento_segmentacion.ipynb"
 ```
-
-Cada script construye las celdas, ejecuta el cuaderno completo sobre el kernel `.venv`, guarda el `.ipynb` con sus salidas embebidas y exporta el `.html` autocontenido en `entrega1/`.
 
 ---
 
