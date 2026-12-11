@@ -105,6 +105,8 @@ def ejecutar_vivo() -> None:
     pausado = True
     vista = None
     ventana = "Demo en vivo"
+    cv2.namedWindow(ventana, cv2.WINDOW_NORMAL)
+    cv2.setWindowProperty(ventana, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
 
     while True:
         if not pausado or vista is None:
