@@ -1,5 +1,5 @@
-# Variantes de entrenamiento de la Fase 4
+# Variantes de las fotos entregadas
 
-Las variantes están agrupadas por pliegue, transformación, clase y sesión. Cada experimento usa las originales del bloque de entrenamiento y una sola carpeta de transformación. Por ejemplo, para web a propias con rotación se usan las 16 originales web y las 16 variantes de web_a_propias/rotacion. La validación utiliza las 19 fotos propias originales.
+Solo usamos las cuatro fotos de Aceite Palma de Oro aportadas en Fotos.zip. Cada variante conserva la sesión de su toma original y solo se usa en el pliegue propias_a_web. En ese pliegue se parte de 19 fotos originales y se añaden cuatro imágenes de una sola transformación. El pliegue web_a_propias usa 16 fotos originales.
 
-Los PNG reproducen las imágenes transformadas antes del redimensionado a 128 × 128 de la Fase 4. El inventario de variantes está en ../metadata/aumento_entrenamiento.csv.
+La foto de la tapa sigue en pendientes. Las rutas e IDs están en metadata/aumento_entrenamiento.csv.
